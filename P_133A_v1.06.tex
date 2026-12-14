@@ -1,0 +1,1275 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{array,amsmath,amssymb,amsthm,booktabs,enumitem,graphicx,lmodern,microtype,needspace,placeins,xurl}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,patterns,calc,positioning,shapes.geometric}
+\raggedbottom
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+\hypersetup{
+  pdftitle={Hyperbolic Groups Break Abert-Nikolov's (2012) Cost Multiplicativity at Every Index},
+  pdfauthor={Dave Goel}
+}
+
+\theoremstyle{plain}
+\newtheorem{maintheorem}{Theorem}
+\renewcommand{\themaintheorem}{\Alph{maintheorem}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\newtheoremstyle{openq}{6pt}{6pt}{\normalfont}{}{\bfseries}{.}{\newline}{\thmname{#1}~\thmnumber{#2}\thmnote{\ (#3)}}
+\theoremstyle{openq}
+\newtheorem{openquestion}[theorem]{Open Question}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\numberwithin{equation}{section}
+
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\EE}{\mathbb{E}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cQ}{\mathcal{Q}}
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\cU}{\mathcal{U}}
+\newcommand{\cV}{\mathcal{V}}
+\newcommand{\cW}{\mathcal{W}}
+\newcommand{\CAT}{\mathrm{CAT}(0)}
+\newcommand{\OAI}{\mathrm{OAI}}
+\newcommand{\fin}{\mathrm{fin}}
+\newcommand{\mix}{\mathrm{mix}}
+\DeclareMathOperator{\Cost}{Cost}
+\DeclareMathOperator{\Bernoulli}{Bernoulli}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Out}{Out}
+\DeclareMathOperator{\Act}{Act}
+\DeclareMathOperator{\Free}{Free}
+\DeclareMathOperator{\Mix}{Mix}
+\DeclareMathOperator{\Cay}{Cay}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\Ind}{Ind}
+\DeclareMathOperator{\dom}{dom}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\diag}{diag}
+
+\begin{document}
+
+\title[Hyperbolic Groups Break Ab\'ert--Nikolov's (2012) Cost Multiplicativity]{Hyperbolic Groups Break Ab\'ert--Nikolov's (2012) Cost Multiplicativity at Every Index}
+
+\author{Dave Goel}
+
+\subjclass[2020]{Primary 37A20, 20F67; Secondary 20E06, 20F65, 22D40, 03E15, 20J05}
+\keywords{Gaboriau cost, word-hyperbolic free-by-cyclic groups, virtually compact special cube complexes, Ab\'ert--Nikolov multiplicativity, all-orders mixing, $\Sigma^0_3$-completeness}
+
+\maketitle
+
+\begin{center}
+\vspace{-0.9em}
+{\small First version: December 13, 2026. This version: December 13, 2026.}
+\vspace{0.35em}
+\end{center}
+
+\begin{abstract}
+We prove four theorems on Gaboriau's cost invariant for torsion-free word-hyperbolic, cocompactly $\CAT$ cubulated, virtually compact special, $\ZZ$-linear, Haagerup free-by-cyclic groups and their countable cyclic amalgams, all with vanishing $L^2$-Betti numbers. First, for every $L > 1$, we construct such a finite-rank group whose exact cost spectrum on free probability-measure-preserving actions is a closed interval $[1, c]$ with $c > L$, realized continuously with a uniform spectral gap and with all-orders mixing endpoints. Second, at every fixed cyclic index $d \ge 2$, we refute Ab\'ert and Nikolov's (2012) cost-minus-one multiplicativity problem sharply down to $1/d$ on fair binary Bernoulli shifts, and fill the closed joint-excess wedge continuously with spectral gap on a single hyperbolic pair. Third, two countable amalgams realize the full extended spectrum $[1, \infty]$, continuously with spectral gap and via all-orders mixing actions. Fourth, for both countable amalgams, finite-cost free actions are $\Sigma^0_3$-complete in the weak and finer Polish mixing topologies.
+\end{abstract}
+
+\section{Introduction and Main Results}\label{sec:intro}
+
+\subsection{Background and Relation to Prior Work}\label{subsec:background}
+
+Introduced by Levitt \cite{Lev95} and developed systematically by Gaboriau \cite{Gab00,Gab02,Gab25}, the cost $\Cost(\Gamma, X) \in [1, \infty]$ of an essentially free probability-measure-preserving (p.m.p.) action of a countable infinite group $\Gamma$ on a standard probability space $(X, \mu)$ is an orbit-equivalence invariant bounded above by the minimum number of generators of $\Gamma$ and below by $1 + \beta_1^{(2)}(\Gamma)$ \cite{Gab02}. Gaboriau's fixed-price problem \cite{Gab00} asked whether $\Cost(\Gamma, X)$ is independent of the essentially free p.m.p.\ action for every countable group $\Gamma$.
+
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}[>=Stealth, font=\small]
+\definecolor{forbFill}{RGB}{246,214,214}
+\definecolor{forbEdge}{RGB}{175,45,45}
+\definecolor{openGray}{RGB}{228,231,236}
+\definecolor{newGreen}{RGB}{24,132,76}
+\definecolor{newFill}{RGB}{192,235,208}
+\definecolor{towerBlue}{RGB}{22,68,142}
+
+
+\begin{scope}[yshift=6.45cm]
+  \node[font=\bfseries\small, anchor=south] at (4.85, 4.46) {(a) Prior state (Ab\'ert--Nikolov 2012)};
+  \begin{scope}
+    \clip (0,0) rectangle (9.70, 4.30);
+    \fill[forbFill] (0,0) -- (6.515, 4.30) -- (0, 4.30) -- cycle;
+    \fill[pattern=north east lines, pattern color=forbEdge!30] (0,0) -- (6.515, 4.30) -- (0, 4.30) -- cycle;
+    \fill[forbFill] (0,0) -- (9.70, 0) -- (9.70, 2.134) -- cycle;
+    \fill[pattern=north east lines, pattern color=forbEdge!30] (0,0) -- (9.70, 0) -- (9.70, 2.134) -- cycle;
+    \fill[openGray] (0,0) -- (6.515, 4.30) -- (9.70, 4.30) -- (9.70, 2.134) -- cycle;
+    \draw[forbEdge, line width=0.95pt] (0,0) -- (6.515, 4.30);
+    \draw[forbEdge, line width=0.95pt] (0,0) -- (9.70, 2.134);
+    \draw[towerBlue, line width=1.65pt, dashed] (0,0) -- (6.515, 4.30);
+  \end{scope}
+
+  \draw[->, thick] (0,0) -- (9.95,0);
+  \draw[->, thick] (0,0) -- (0,4.45);
+  \node[below, font=\footnotesize] at (4.85, -0.52) {Parent excess $u = e(P, X)$};
+  \node[rotate=90, above, font=\footnotesize] at (-0.68, 2.15) {Subgroup excess $v = e(N, X)$};
+
+  \foreach \x in {0, 2.70, 5.40} {
+    \draw (\x, 0) -- (\x, -0.10);
+  }
+  \node[below, font=\footnotesize] at (0, -0.10) {$0$};
+  \node[below, font=\footnotesize] at (2.70, -0.10) {$L/2$};
+  \node[below, font=\footnotesize] at (5.40, -0.10) {$L$};
+  \foreach \y/\lab in {1.188/$L$, 2.376/$2L$, 3.564/$3L$} {
+    \draw (0, \y) -- (-0.10, \y);
+    \node[left, font=\footnotesize] at (-0.10, \y) {\lab};
+  }
+  \draw[gray!65, densely dotted] (5.40, 0) -- (5.40, 3.564);
+
+  \node[fill=white, fill opacity=0.93, text opacity=1, inner sep=2.2pt, rounded corners=1.5pt, font=\scriptsize\bfseries, text=forbEdge, align=center] at (1.85, 3.35) {Forbidden\\$v > du$};
+  \node[fill=white, fill opacity=0.93, text opacity=1, inner sep=2.2pt, rounded corners=1.5pt, font=\scriptsize\bfseries, text=forbEdge, align=center] at (6.80, 0.65) {Forbidden ($v < u$)};
+  \node[fill=white, fill opacity=0.94, text opacity=1, inner sep=1.8pt, rounded corners=1.2pt, font=\scriptsize\bfseries, text=towerBlue, rotate=33.42] at (3.10, 2.38) {Multiplicative $v = du$ ($d=3$)};
+
+  \node[font=\Large\bfseries, text=black!65] at (7.65, 3.55) {?};
+  \node[fill=white, fill opacity=0.95, text opacity=1, draw=black!35, inner sep=3.0pt, rounded corners=2pt, font=\scriptsize, align=center] at (7.65, 2.72) {Open: must every\\action lie on $v = du$?};
+  \fill[newGreen] (0,0) circle (2.5pt);
+  \node[above right, font=\scriptsize, fill=white, fill opacity=0.90, text opacity=1, inner sep=1.2pt] at (0.14, 0.08) {$(0,0)$};
+\end{scope}
+
+\begin{scope}[yshift=0cm]
+  \node[font=\bfseries\small, anchor=south] at (4.85, 4.46) {(b) This paper (Theorem~\ref{thm:B})};
+  \begin{scope}
+    \clip (0,0) rectangle (9.70, 4.30);
+    \fill[forbFill] (0,0) -- (6.515, 4.30) -- (0, 4.30) -- cycle;
+    \fill[pattern=north east lines, pattern color=forbEdge!30] (0,0) -- (6.515, 4.30) -- (0, 4.30) -- cycle;
+    \fill[forbFill] (0,0) -- (9.70, 0) -- (9.70, 2.134) -- cycle;
+    \fill[pattern=north east lines, pattern color=forbEdge!30] (0,0) -- (9.70, 0) -- (9.70, 2.134) -- cycle;
+    \fill[newFill] (0,0) -- (5.40, 3.564) -- (5.40, 1.544) -- cycle;
+    \fill[pattern=crosshatch, pattern color=newGreen!36] (0,0) -- (5.40, 3.564) -- (5.40, 1.544) -- cycle;
+    \draw[newGreen, line width=1.65pt] (0,0) -- (5.40, 3.564);
+    \draw[towerBlue, line width=1.15pt, dashed] (5.40, 3.564) -- (6.515, 4.30);
+    \draw[newGreen, line width=1.4pt] (0,0) -- (5.40, 1.544);
+    \draw[newGreen, line width=1.3pt] (5.40, 1.544) -- (5.40, 3.564);
+    \draw[forbEdge, line width=1.05pt, densely dashed] (0,0) -- (9.70, 2.134);
+  \end{scope}
+
+  \draw[->, thick] (0,0) -- (9.95,0);
+  \draw[->, thick] (0,0) -- (0,4.45);
+  \node[below, font=\footnotesize] at (4.85, -0.52) {Parent excess $u = e(P, X)$};
+  \node[rotate=90, above, font=\footnotesize] at (-0.68, 2.15) {Subgroup excess $v = e(N, X)$};
+
+  \foreach \x in {0, 2.70, 5.40} {
+    \draw (\x, 0) -- (\x, -0.10);
+  }
+  \node[below, font=\footnotesize] at (0, -0.10) {$0$};
+  \node[below, font=\footnotesize] at (2.70, -0.10) {$L/2$};
+  \node[below, font=\footnotesize] at (5.40, -0.10) {$L$};
+  \foreach \y/\lab in {1.188/$L$, 2.376/$2L$, 3.564/$3L$} {
+    \draw (0, \y) -- (-0.10, \y);
+    \node[left, font=\footnotesize] at (-0.10, \y) {\lab};
+  }
+
+  \node[fill=white, fill opacity=0.93, text opacity=1, inner sep=2.2pt, rounded corners=1.5pt, font=\scriptsize\bfseries, text=forbEdge, align=center] at (1.85, 3.35) {Forbidden\\$v > du$};
+  \node[fill=white, fill opacity=0.93, text opacity=1, inner sep=2.2pt, rounded corners=1.5pt, font=\scriptsize\bfseries, text=forbEdge, align=center] at (6.95, 0.65) {Forbidden ($v < u$)};
+
+  \node[fill=white, fill opacity=0.96, text opacity=1, draw=newGreen, line width=0.85pt, inner sep=2.2pt, rounded corners=2pt, font=\scriptsize\bfseries, text=newGreen!80!black, align=center] (cwbox) at (8.15, 3.92) {Closed wedge\\$(1{+}\varepsilon)u \le v \le du$\\one pair $(P,N)$};
+  \draw[->, newGreen!85!black, thick] (cwbox.west) -- (4.55, 2.75);
+
+  \node[fill=white, fill opacity=0.94, text opacity=1, inner sep=1.5pt, rounded corners=1.2pt, font=\scriptsize\bfseries, text=newGreen!80!black, rotate=33.42] at (2.40, 1.88) {$v = du$ attained};
+
+  \fill[towerBlue] (6.10, 1.74) circle (2.2pt);
+  \fill[towerBlue] (6.95, 1.84) circle (2.2pt);
+  \fill[towerBlue] (7.80, 1.96) circle (2.2pt);
+  \fill[towerBlue] (8.65, 2.10) circle (2.2pt);
+  \draw[->, towerBlue, line width=1.05pt] (6.15, 1.90) to[bend left=6] (8.58, 2.24);
+
+  \node[fill=white, fill opacity=0.96, text opacity=1, draw=towerBlue!80, line width=0.8pt, inner sep=2.2pt, rounded corners=2pt, font=\scriptsize, text=towerBlue, align=center] (btbox) at (7.95, 2.86) {Bernoulli tower $(K_n, K_{n+1})$\\$u > L,\; v/u \to 1$};
+  \draw[->, towerBlue, thick] (btbox.south) -- (7.95, 2.26);
+
+  \node[fill=white, fill opacity=0.92, text opacity=1, inner sep=1.5pt, rounded corners=1.2pt, font=\scriptsize, text=forbEdge!90!black, rotate=12.41] at (3.25, 0.48) {$v = u$ (infimum)};
+  \fill[newGreen] (0,0) circle (2.5pt);
+\end{scope}
+\end{tikzpicture}
+\caption{Joint subgroup cost-excess plane $(u, v) = (e(P, X), e(N, X))$ for a normal index-$d$ pair $N \triangleleft P$ (illustrated at $d = 3$). \textbf{(a)~Prior state:} Universal bounds confine all actions to $u \le v \le du$ (forbidden red zones), while Ab\'ert--Nikolov \cite{AN12} asked whether every free action lies on the multiplicative line $v = du$, leaving the interior sector $u < v < du$ open (gray). \textbf{(b)~This paper (Theorem~\ref{thm:B}):} On the same coordinates, a single torsion-free word-hyperbolic virtually compact special pair $(P, N)$ realizes the closed green wedge $\{0 \le u \le L,\; (1+\varepsilon)u \le v \le du\}$ continuously with a common spectral gap (retaining the upper multiplicative ray $v = du$), while fair binary Bernoulli shifts along a cyclic hyperbolic tower $(K_n, K_{n+1})$ with $u > L$ approach the sharp lower boundary $v = u$ (multiplicativity ratio $\to 1/d$) without claiming attainment on $v = u > 0$.}
+\label{fig:joint-excess-wedge}
+\end{figure}
+
+\begin{table}[tbp]
+\centering
+\caption{Summary of prior results versus the theorems proved in this paper across all four fronts.}
+\label{tab:comparison}
+\footnotesize
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.21\textwidth}>{\raggedright\arraybackslash}p{0.34\textwidth}>{\raggedright\arraybackslash}p{0.39\textwidth}@{}}
+\toprule
+\textbf{Question} & \textbf{Prior literature} & \textbf{This paper (Theorems~\ref{thm:A}--\ref{thm:D})} \\
+\midrule
+\textbf{Geometric class \& cost spectrum} &
+Non-hyperbolic $\Gamma_{\OAI}$ containing $\ZZ^2$ has two costs $1 < 1 + \eta$; cost-$1$ side uses non-mixing finite-height factors \cite{OAI26}. &
+Torsion-free word-hyperbolic, cocompactly $\CAT$ cubulated, virtually compact special, $\SL_N(\ZZ)$-linear, Haagerup $G^{(m)}$ ($\beta_p^{(2)} = 0$) has exact spectrum $[1, c_m]$ ($c_m > L$), continuous with spectral gap, and all-orders mixing at $\{1, c_m\}$ (Theorem~\ref{thm:A}). \\
+\midrule
+\textbf{Fixed-index multiplicativity} &
+Infimum scales by $d$ \cite{Gab00}; single-action multiplicativity open \cite{AN12,KM04}; cyclic tower on non-hyperbolic $\Gamma_{\OAI}$ gives ratio $\to 1/d$ (Remark~\ref{rem:oai-farber}). &
+Sharp $1/d$ infimum on fair binary Bernoulli shifts with excess $> L$ in the hyperbolic virtually special class, plus continuous realization of the full closed wedge $\{0 \le u \le L,\; (1+\varepsilon)u \le v \le du\}$ on \emph{one} pair $(P, N)$ with spectral gap (Theorem~\ref{thm:B}). \\
+\midrule
+\textbf{Extended spectrum $[1, \infty]$} &
+No countable group with $\beta_p^{(2)} = 0$ known to realize $[1, \infty]$ continuously or via all-orders mixing actions. &
+Torsion-free union $G_\infty$ realizes $[1, \infty]$ continuously with spectral gap; amalgam $\Gamma_{\mix}$ realizes every $w \in [1, \infty]$ by all-orders mixing actions with spectral gap and $\beta_p^{(2)} = 0$ (Theorem~\ref{thm:C}). \\
+\midrule
+\textbf{Complexity of finite cost} &
+General Borel-family $\mathbf{\Sigma}^1_1$-completeness open \cite{BGV26,KM04}; $\Sigma^0_3$ upper bound for fixed countable cyclic amalgams. &
+Exact $\Sigma^0_3$-completeness of $\{\alpha : \Cost(\Gamma, \alpha) < \infty\}$ for $G_\infty$ and $\Gamma_{\mix}$ in the weak topology and in a finer Polish uniform-correlation mixing topology $\tau_{\mix}$ (Theorem~\ref{thm:D}). \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+OpenAI \cite{OAI26} resolved Gaboriau's general fixed-price problem negatively by constructing a finitely generated amalgam $\Gamma_{\OAI} = A *_J (J \times \ZZ)$ of a rank-$100$ free group $A$ with a direct product $J \times \ZZ$ whose Bernoulli shift has cost at least $1 + \eta$ for an explicit constant $\eta > 0$, while a sequence of finite-height extensions drives the cost to $1$. Subsequent analyses calibrated this construction against $L^2$-invariants and presentations: Kriebel \cite{Kri26} proved directly that $\beta_p^{(2)}(\Gamma_{\OAI}) = 0$ for all $p \ge 0$; Poulin and Wr\'obel \cite[Corollary~4.3]{PW26} computed the infimal cost of one-relator groups and of infinite groups with finite reducible presentations without proper powers, while noting that \cite{OAI26} blocks upgrading reducible-presentation cost formulas to fixed price; and Donoso-Echenique and Silva \cite{DES26} noted the contrast with random few-relator groups.
+
+Three fundamental questions remained open after \cite{OAI26}:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+\item \emph{Geometric and rigidity classes, arbitrarily large spectra, and mixing.} Because $\Gamma_{\OAI}$ contains $J \times \ZZ$ (and hence $\ZZ^2$), it is not word-hyperbolic. Notice also that $\Gamma_{\OAI}$ itself already fibers as a non-hyperbolic free-by-cyclic group (assigning height $1$ to both the central generator of $\ZZ$ and the generator $a$ of $A$ yields a finite-rank free kernel by the edge-elimination calculation of Section~\ref{subsec:malnormality} with $M = 1$, which in particular implies residual finiteness of $\Gamma_{\OAI}$), so bare free-by-cyclic structure or residual finiteness alone does not distinguish a new class. By contrast, our finitely generated groups achieve word-hyperbolicity simultaneously with free cocompact $\CAT$ cubulation, virtual compact specialness, faithful linearity over $\ZZ$, residual finiteness, the Haagerup property (a-T-menability), a finite $2$-dimensional classifying space, and vanishing $L^2$-Betti numbers. Moreover, \cite{OAI26} established only a single small gap $1 < 1 + \eta$ using non-mixing finite-height extensions: any nontrivial finite equivariant factor obstructs mixing, regardless of spectral gap, so finite-height extensions cannot produce a mixing cost-$1$ action. Whether arbitrarily large full cost intervals $[1, c]$ or the extended interval $[1, \infty]$ can be realized continuously with a uniform spectral gap and with all-orders mixing endpoints (or all-orders mixing throughout $[1, \infty]$) remained open.
+
+\item \emph{Sharp fixed-index failure of cost-minus-one multiplicativity and joint subgroup cost wedges.} While Gaboriau \cite[Th\'eor\`eme~VI.19(i)]{Gab00} proved that the group infimum satisfies $\Cost(H) - 1 = [K : H](\Cost(K) - 1)$ for every finite-index subgroup $H \le K$, Ab\'ert and Nikolov \cite[p.~1659]{AN12} (citing Kechris--Miller \cite[Problem~25.5]{KM04}) asked whether the same multiplicativity holds for restriction of a single fixed free p.m.p.\ action $(X, \mu)$ of $K$ to a finite-index subgroup $H \le K$, and singled out the fair binary Bernoulli shift in \cite[Remark~2, p.~1676]{AN12}. For any normal infinite subgroup $H \triangleleft K$ of index $d$, the cost excesses $e(K, X) = \Cost(K, X) - 1$ and $e(H, X) = \Cost(H, X) - 1$ satisfy the universal bounds $e(K, X) \le e(H, X) \le d\,e(K, X)$. As noted in Remark~\ref{rem:oai-farber}, taking cyclic height towers already yields the sharp $1/d$ infimum for fair binary Bernoulli shifts on the non-hyperbolic group $\Gamma_{\OAI}$ (and with arbitrarily large excess by amalgamating copies over $\ZZ$ via Corollary~\ref{cor:amalgam-cost}); however, realizing this sharp $1/d$ failure with arbitrarily large excess inside the torsion-free word-hyperbolic virtually compact special class, and prescribing the entire closed joint-excess wedge $\{0 \le u \le L,\; (1 + \varepsilon) u \le v \le d u\}$ continuously with a common spectral gap on a single pair $(P, N)$, remained open.
+
+\item \emph{Descriptive set-theoretic complexity of finite cost.} Bursics, Greb\'{\i}k, and Vidny\'anszky \cite{BGV26} resolved the spanning-subgraphing approximation problem and reiterated in \cite[Section~6, Problem~1]{BGV26} the question of Kechris and Miller \cite{KM04} asking whether $\{x \in 2^{\NN} : \Cost(E_x) < \infty\}$ can be analytic complete ($\mathbf{\Sigma}^1_1$-complete) across a Borel family of p.m.p.\ countable Borel equivalence relations. For a fixed countable amalgam of finitely generated groups over an infinite cyclic subgroup, finite cost is always $\Sigma^0_3$ in the weak topology on free actions; whether this natural Borel upper bound is exact ($\Sigma^0_3$-complete), even under all-orders mixing and a fixed spectral gap, remained open.
+\end{enumerate}
+
+\subsection{Main Theorems}\label{subsec:main-theorems}
+
+We resolve all three clusters simultaneously within a single geometric framework built from torsion-free word-hyperbolic free-by-cyclic groups (Figure~\ref{fig:joint-excess-wedge} and Table~\ref{tab:comparison}).
+
+\begin{maintheorem}[Arbitrarily large cost spectra, uniform spectral gap, and all-orders mixing for word-hyperbolic virtually special groups]\label{thm:A}
+For every real number $L > 1$, there exists a torsion-free finite-rank free-by-cyclic group $G^{(m)} = F_{r} \rtimes \ZZ$ with the following properties:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+\item \emph{($\CAT$ geometry, virtual specialness, linearity, and $L^2$-acyclicity.)} The group $G^{(m)}$ is word-hyperbolic, admits a finite $2$-dimensional classifying space $K(G^{(m)}, 1)$, acts freely and cocompactly on a $\CAT$ cube complex, is virtually compact special, embeds faithfully into $\SL_N(\ZZ)$ for some $N \ge 1$, is residually finite, has the Haagerup property (a-T-menability), and satisfies $\beta_p^{(2)}(G^{(m)}) = 0$ for all $p \ge 0$.
+\item \emph{(Exact full cost spectrum with uniform spectral gap.)} For the Bernoulli shift of $G^{(m)}$, its cost $c_m = \Cost(\Bernoulli(G^{(m)}))$ satisfies $c_m > L$, and the exact set of costs of essentially free p.m.p.\ actions of $G^{(m)}$ is the closed interval $[1, c_m]$. Moreover, there is a family $\{\alpha_t\}_{t \in [0, 1]}$ of free p.m.p.\ actions of $G^{(m)}$ on a fixed standard nonatomic probability space, continuous in the coordinatewise uniform metric, with $\Cost(G^{(m)}, \alpha_t) = 1 + t(c_m - 1)$ for every $t \in [0, 1]$, such that all $\alpha_t$ restrict to one fixed Bernoulli action of a rank-two free subgroup $F \le \ker \chi \le G^{(m)}$ (hence share a uniform spectral gap and are strongly ergodic).
+\item \emph{(All-orders mixing at both endpoints.)} For each $G^{(m)}$ constructed above, both endpoints $1$ and $c_m$ are realized by essentially free p.m.p.\ actions that are mixing of all orders and restrict to that same spectral-gap Bernoulli action of $F$.
+\end{enumerate}
+\end{maintheorem}
+
+\begin{maintheorem}[Sharp fixed-index failure of Ab\'ert--Nikolov cost multiplicativity and exact joint subgroup cost wedges]\label{thm:B}
+Fix an integer $d \ge 2$, a real number $L > 0$, and $0 < \varepsilon < d - 1$. Write $e(K, X) = \Cost(K, X) - 1$.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+\item \emph{(Universal bounds and sharp $1/d$ infimum on fair binary Bernoulli shifts.)} For every normal infinite subgroup $H \triangleleft K$ of index $d$ and every essentially free p.m.p.\ action $X$ of $K$, one has $e(K, X) \le e(H, X) \le d\,e(K, X)$. Among normal pairs $(K_n, K_{n+1})$ of torsion-free word-hyperbolic virtually compact special free-by-cyclic groups with $K_n / K_{n+1} \cong \ZZ/d\ZZ$ and fair binary Bernoulli shift $X_n = \{0, 1\}^{K_n}$ satisfying $e(K_n, X_n) > L$, the ratio $e(K_{n+1}, X_n) / (d\,e(K_n, X_n))$ has exact infimum $1/d$.
+\item \emph{(Continuous realization of the entire joint-excess wedge on a single pair.)} There exists a single pair $(P, N)$ of torsion-free word-hyperbolic virtually compact special $\ZZ$-linear Haagerup free-by-cyclic groups with $N \triangleleft P$ and $P/N \cong \ZZ/d\ZZ$, together with a family $\{X_{u, v}\}$ of essentially free p.m.p.\ actions of $P$ on a fixed standard probability space, continuous in the coordinatewise uniform topology and all restricting to the same Bernoulli action of a fixed rank-two free subgroup $F \le N$ (uniform spectral gap), such that
+\[
+\bigl(e(P, X_{u, v}),\; e(N, X_{u, v})\bigr) = (u, v)
+\]
+throughout the entire closed wedge $\{0 \le u \le L,\; (1 + \varepsilon) u \le v \le d u\}$. In particular, every pair $(u, v)$ satisfying $0 < u < v \le d u$ occurs as $(e(P, X), e(N, X))$ for a torsion-free word-hyperbolic virtually special free-by-cyclic pair $(P, N)$ of cyclic index $d$ and a free strongly ergodic action $X$ with spectral gap.
+\end{enumerate}
+\end{maintheorem}
+
+Note the precise distinction between the two parts of Theorem~\ref{thm:B}: for a fixed pair $(P, N)$, the single fair binary Bernoulli shift yields a single point $(u, v)$, so part~(1) varies the pairs $(K_n, K_{n+1})$ along a cyclic tower to approach the universal lower bound $1/d$ while keeping fair binary Bernoulli shifts; part~(2) fixes a single pair $(P, N)$ and varies the free p.m.p.\ action continuously to fill the closed wedge $\{0 \le u \le L, \, (1 + \varepsilon) u \le v \le d u\}$. No claim is made of attainment on the lower diagonal $v = u > 0$, nor of dependence of rank gradient on a Farber chain \cite{AN12} (indeed, Section~\ref{subsec:universal-bounds} shows that cofinal normal towers in $G^{(m)}$ have normalized rank excess tending to zero).
+
+\begin{maintheorem}[Full extended cost spectrum {$[1, \infty]$} with vanishing $L^2$-Betti numbers, uniform spectral gap, and all-orders mixing]\label{thm:C}
+\leavevmode
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+\item \emph{(Torsion-free continuous extended spectrum.)} There exists a single torsion-free countable group $G_\infty = \bigcup_{m \ge 1} G^{(m)}$ (an increasing union of the torsion-free word-hyperbolic virtually compact special free-by-cyclic groups of Theorem~\ref{thm:A}, with $\beta_p^{(2)}(G_\infty) = 0$ for all $p \ge 0$) admitting a path $\{\beta_t\}_{t \in [0, 1]}$ of free p.m.p.\ actions, continuous in the coordinatewise uniform metric and restricting to one fixed spectral-gap Bernoulli action of $F \cong F_2$, with $\Cost(G_\infty, \beta_t) = 1 + (c - 1) t / (1 - t)$ for $t \in [0, 1)$ (where $c = \Cost(\Bernoulli(G^{(1)})) > 1$) and $\Cost(G_\infty, \beta_1) = \infty$, realizing the entire extended interval $[1, \infty]$.
+\item \emph{(All-orders mixing extended spectrum.)} There exists a single countable group $\Gamma_{\mix}$ (an amalgam of finite cyclic extensions $G_i \times C_{m_i}$ over $\langle y_1 \rangle$, still satisfying $\beta_p^{(2)}(\Gamma_{\mix}) = 0$ for all $p \ge 0$) such that every extended real number $w \in [1, \infty]$ is realized as $\Cost(\Gamma_{\mix}, X)$ by an essentially free p.m.p.\ action $X$ that is mixing of all orders and restricts to one fixed spectral-gap Bernoulli action of $F \cong F_2$.
+\end{enumerate}
+\end{maintheorem}
+
+\begin{maintheorem}[Exact $\Sigma^0_3$-completeness of finite-cost free actions]\label{thm:D}
+Let $\Gamma$ be either the torsion-free group $G_\infty$ or the cyclic-factor amalgam $\Gamma_{\mix}$ of Theorem~\ref{thm:C}, and let $(X, \mu)$ be a fixed standard nonatomic probability space.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+\item In the Polish space $\Free(\Gamma, X, \mu)$ of essentially free p.m.p.\ actions equipped with the weak topology, the set $\cF_{\fin}(\Gamma) = \{\alpha : \Cost(\Gamma, \alpha) < \infty\}$ is $\Sigma^0_3$-complete. Hardness already holds inside the closed subspace of actions restricting to the fixed spectral-gap Bernoulli action of $F$.
+\item On the subspace $\Mix_F(\Gamma, X, \mu)$ of free actions mixing of all orders with that fixed Bernoulli restriction on $F$, there is a natural finer Polish topology $\tau_{\mix}$ (induced by weak convergence together with uniform convergence over $\Gamma^k$ of all $k$-fold correlation functions, sharing the exact same Borel structure as the inherited weak topology) in which $\cF_{\fin}(\Gamma) \cap \Mix_F(\Gamma, X, \mu)$ is $\Sigma^0_3$-complete; it is likewise relatively $\Sigma^0_3$-complete in the inherited weak topology on $\Mix_F(\Gamma, X, \mu)$.
+\end{enumerate}
+\end{maintheorem}
+
+\subsection{Conventions and Organization}\label{subsec:conventions}
+
+Throughout the paper, all actions on standard probability spaces $(X, \mu)$ are left measure-preserving Borel actions modulo null sets unless explicitly indicated; whenever we invoke a right-action statement from \cite{OAI26}, we pass between left and right actions via $g \mapsto g^{-1}$, which preserves the orbit equivalence relation and its cost identically. Because all groups considered are countable, we work on invariant conull subsets where freeness and all equivariance identities hold pointwise. When comparing different action families of a given group carrying a distinguished rank-two free subgroup $F \cong F_2$ (such as the threshold families of Sections~\ref{sec:spectra} and~\ref{sec:wedge} and the mixing families of Section~\ref{sec:mixing}), all actions are transported via fixed Borel probability isomorphisms onto one fixed standard nonatomic probability space $(X, \mu)$ equipped with one fixed nonatomic Bernoulli action of $F$, so references to the same Bernoulli action of $F$ across Theorems~\ref{thm:A}--\ref{thm:D} are literal. Following Gaboriau \cite{Gab00}, for a countable measure-preserving equivalence relation $\cR$ on a finite measure space $(Z, \lambda)$ with $0 < \lambda(Z) < \infty$, we write $C_\lambda(\cR)$ for the unnormalized cost (the infimum of $\sum_{\phi \in \Phi} \lambda(\dom \phi)$ over generating graphings $\Phi$). When $(X, \mu)$ is a probability space and $H$ acts essentially freely and p.m.p.\ on $(X, \mu)$, we write $\Cost(H, X) := C_\mu(\cR_H)$ and $e(H, X) := \Cost(H, X) - 1$.
+
+Section~\ref{sec:groups} constructs the one-block hyperbolic free-by-cyclic group $G$, its finite cyclic amalgams $G^{(m)}$, and its countable union $G_\infty$, establishing $\CAT$ cubulation, virtual compact specialness, $\ZZ$-linearity, residual finiteness, and the Haagerup property for every finite prefix $G^{(m)}$, together with vanishing $L^2$-Betti numbers for every $G^{(m)}$ and for $G_\infty$. Section~\ref{sec:spectra} establishes the Bernoulli cost lower bound from \cite{OAI26}, proves the self-contained finite-deployment amalgam lower bound and countable amalgam cost formula, and proves Theorem~\ref{thm:A}(1)--(2) and Theorem~\ref{thm:C}(1). Section~\ref{sec:mixing} constructs the Hagen--Wise wall-metric Gaussian mixing fields, coinduced slot families, cyclic-factor amalgam $\Gamma_{\mix}$, and the finer Polish topology $\tau_{\mix}$, proving Theorem~\ref{thm:A}(3) and Theorem~\ref{thm:C}(2). Section~\ref{sec:wedge} proves Theorem~\ref{thm:B} on fixed-index Ab\'ert--Nikolov multiplicativity failure and continuous joint subgroup cost wedges. Section~\ref{sec:borel} proves Theorem~\ref{thm:D} on exact $\Sigma^0_3$-completeness. Section~\ref{sec:discussion} records three open questions raised by our constructions.
+
+\FloatBarrier
+
+\section{One-Block Torsion-Free Hyperbolic Virtually Special Free-by-Cyclic Groups}\label{sec:groups}
+
+We construct a one-block torsion-free word-hyperbolic finite-rank free-by-cyclic group $G = F_{r_0} \rtimes \ZZ$ carrying a distinguished primitive height-one element $y_1$ and a free rank-two subgroup $F = \langle s_1, s_2 \rangle$ in the height kernel, together with its finite cyclic amalgams $G^{(m)}$ over $\langle y_1 \rangle$ and their countable increasing union $G_\infty$.
+
+\subsection{The Base Mapping Torus and a Quasiconvex Schottky Embedding}\label{subsec:schottky}
+
+Fix an integer $k_0 \ge 3$, and let $\varphi \in \Aut(F_{k_0})$ be an atoroidal automorphism of the free group $F_{k_0}$ of rank $k_0$, meaning that $\varphi$ has no nontrivial periodic conjugacy classes. Such automorphisms exist for every $k_0 \ge 3$: Kapovich and Pfaff \cite[Theorem~A(2), Definition~1.1(1), Definition~2.30, and discussion following Proposition~2.25]{KP15} construct ageometric fully irreducible outer automorphisms in every rank $k_0 \ge 3$, and every ageometric fully irreducible automorphism is atoroidal (see also \cite{BFH97,Bri00}). Form the mapping torus
+\[
+B = F_{k_0} \rtimes_{\varphi} \langle t \rangle = \langle F_{k_0}, t \mid t x t^{-1} = \varphi(x) \text{ for all } x \in F_{k_0} \rangle,
+\]
+and let $h : B \to \ZZ$ be the canonical height epimorphism with $\ker h = F_{k_0}$ and $h(t) = 1$. Since $F_{k_0}$ and $\ZZ$ are torsion-free, $B$ is torsion-free. By Brinkmann \cite[Theorem~1.2]{Bri00}, $B$ is word-hyperbolic.
+
+Fix any nonidentity element $x \in F_{k_0}$. Fix a finite generating set $S_B$ of $B$, let $\Gamma_B = \Cay(B, S_B)$ be the corresponding $\delta$-hyperbolic Cayley graph with word metric $d_B$, and let $(p \mid q)_o = \frac{1}{2}(d_B(o,p) + d_B(o,q) - d_B(p,q))$ denote the Gromov product.
+
+\begin{lemma}[Quasiconvex Schottky $F_2$ and Schreier embedding]\label{lem:schottky}
+For all sufficiently large integers $M \ge 1$, the elements $u = t^M$ and $v = x^M$ freely generate a quasiconvex subgroup $H_0 = \langle u, v \rangle \cong F_2$ of $B$. Moreover, the $100$ elements
+\[
+w_B = u^{100}, \qquad b_{B, i} = u^{i-1} v u^{1-i} \qquad (1 \le i \le 99)
+\]
+freely generate a quasiconvex subgroup $J_B = \langle b_{B,1}, \dots, b_{B,99}, w_B \rangle \cong F_{100}$ of $B$ satisfying $h(b_{B,i}) = 0$ for $1 \le i \le 99$ and $h(w_B) = 100 M$.
+\end{lemma}
+
+\begin{proof}
+Because $B$ is torsion-free and word-hyperbolic, both $t$ and $x$ are infinite-order loxodromic elements acting on $\Gamma_B$, with distinct attracting and repelling endpoints $t^{+\infty}, t^{-\infty}$ and $x^{+\infty}, x^{-\infty}$ in the Gromov boundary $\partial B$. We claim that $\{t^{+\infty}, t^{-\infty}\} \cap \{x^{+\infty}, x^{-\infty}\} = \emptyset$. Indeed, in a torsion-free word-hyperbolic group, two infinite-order elements sharing a boundary fixed point generate a virtually cyclic, hence infinite cyclic, subgroup; this would yield nonzero integers $p, q$ with $t^p = x^q$, whence $p = h(t^p) = h(x^q) = 0$, a contradiction.
+
+Because the four endpoints $t^{\pm\infty}, x^{\pm\infty} \in \partial B$ are pairwise distinct, the sequence $g^n$ converges to $g^{+\infty}$ for each $g \in \{t, t^{-1}, x, x^{-1}\}$, and there exists a constant $R_0 > 0$ depending only on $(B, S_B, t, x)$ such that for every integer $M \ge 1$ and every pair $\alpha, \beta \in \{t, t^{-1}, x, x^{-1}\}$ with $\alpha \neq \beta$,
+\[
+(\alpha^M \mid \beta^M)_1 \le R_0.
+\]
+On the other hand, loxodromicity of $t$ and $x$ yields $\lim_{M \to \infty} \min\{d_B(1, t^M), d_B(1, x^M)\} = \infty$. Choose $M$ sufficiently large that
+\[
+L(M) := \min\{d_B(1, t^M), d_B(1, x^M)\} > 2 R_0 + 2 \delta + 1,
+\]
+where $\delta \ge 0$ is the Gromov hyperbolicity constant of $\Gamma_B$ satisfying the $4$-point inequality $(a \mid c)_o \ge \min\{(a \mid b)_o, (b \mid c)_o\} - \delta$ for all $a, b, c, o \in B$. Set $u = t^M$ and $v = x^M$, and let $z_1 z_2 \cdots z_k$ ($k \ge 1$) be any freely reduced word in $\{u^{\pm 1}, v^{\pm 1}\}$, with prefixes $p_0 = 1$ and $p_j = z_1 \cdots z_j$ ($1 \le j \le k$). At each interior prefix $p_j$ ($1 \le j \le k-1$), since $z_{j+1} \neq z_j^{-1}$, left-invariance of $d_B$ gives
+\[
+(p_{j-1} \mid p_{j+1})_{p_j} = (z_j^{-1} \mid z_{j+1})_1 \le R_0.
+\]
+We prove by induction on $j \in \{1, \dots, k\}$ that
+\[
+d_B(1, p_j) - d_B(1, p_{j-1}) \ge d_B(1, z_j) - 2(R_0 + \delta).
+\]
+For $j = 1$ this holds since $d_B(1, p_1) - d_B(1, p_0) = d_B(1, z_1)$. Assuming the bound for $j \ge 1$ (with $j < k$), we compute
+\begin{align*}
+(p_{j-1} \mid p_0)_{p_j}
+&= \frac{1}{2}\Bigl(d_B(p_j, p_{j-1}) + d_B(p_j, p_0) - d_B(p_{j-1}, p_0)\Bigr) \\
+&\ge d_B(1, z_j) - (R_0 + \delta) \ge L(M) - R_0 - \delta > R_0 + \delta.
+\end{align*}
+By the $4$-point inequality at basepoint $p_j$,
+\[
+R_0 \ge (p_{j-1} \mid p_{j+1})_{p_j} \ge \min\bigl\{(p_{j-1} \mid p_0)_{p_j}, \; (p_0 \mid p_{j+1})_{p_j}\bigr\} - \delta.
+\]
+Because $(p_{j-1} \mid p_0)_{p_j} - \delta > R_0$, the minimum must be attained by $(p_0 \mid p_{j+1})_{p_j}$, whence $(p_0 \mid p_{j+1})_{p_j} \le R_0 + \delta$. Therefore
+\[
+d_B(1, p_{j+1}) - d_B(1, p_j) = d_B(p_j, p_{j+1}) - 2(p_0 \mid p_{j+1})_{p_j} \ge d_B(1, z_{j+1}) - 2(R_0 + \delta),
+\]
+completing the induction. Summing over $j = 1, \dots, k$ and combining with the triangle inequality gives
+\[
+k\bigl(L(M) - 2 R_0 - 2\delta\bigr) \le d_B(1, p_k) \le k \max\{d_B(1, u), d_B(1, v)\}
+\]
+for every reduced word $z_1 \cdots z_k$ of length $k \ge 1$. Since $L(M) - 2 R_0 - 2\delta > 1 > 0$, no nonempty reduced word represents $1$, so $H_0 = \langle u, v \rangle \cong F_2$ freely, and the inclusion $H_0 \hookrightarrow B$ is a quasi-isometric embedding. By the Morse lemma in $\delta$-hyperbolic spaces \cite[Chapter~III.H, Theorem~1.7]{BH99}, $H_0$ is quasiconvex in $B$.
+
+Next consider the epimorphism $\pi : H_0 \to \ZZ/100\ZZ$ sending $u \mapsto 1 \pmod{100}$ and $v \mapsto 0$. The Schreier transversal $\{1, u, u^2, \dots, u^{99}\}$ for $\ker \pi$ in $H_0$ produces a free basis of $\ker \pi$ consisting of $w_B = u^{100}$ and $b_{B, i} = u^{i-1} v u^{1-i}$ for $1 \le i \le 100$. Omitting $b_{B, 100}$, the remaining $100$ elements $b_{B, 1}, \dots, b_{B, 99}, w_B$ freely generate a free factor $J_B$ of $\ker \pi$. Because $\ker \pi$ has finite index $100$ in $H_0$, the inclusion $\ker \pi \hookrightarrow H_0$ is a quasi-isometry; because $J_B$ is a finitely generated free factor of $\ker \pi$, the inclusion $J_B \hookrightarrow \ker \pi$ is a quasi-isometric embedding. Composing with $H_0 \hookrightarrow B$, we conclude that $J_B$ embeds quasi-isometrically into $B$, and is therefore quasiconvex in $B$. Finally, $h(b_{B, i}) = h(u^{i-1} v u^{1-i}) = h(v) = M h(x) = 0$ and $h(w_B) = 100 h(u) = 100 M$.
+\end{proof}
+
+\subsection{Malnormality in \texorpdfstring{$A$}{A}, Acylindrical Combination, and Free-by-Cyclic Structure of \texorpdfstring{$\Delta$}{Delta}}\label{subsec:malnormality}
+
+Following \cite[Section~1.1]{OAI26}, let $A = F(a, b_1, \dots, b_{99})$ be the free group of rank $100$, set
+\[
+w = a b_1 a b_2 \cdots a b_{99} a \in A,
+\]
+and let $J = \langle b_1, \dots, b_{99}, w \rangle \le A$. Fix $M \ge 1$ satisfying Lemma~\ref{lem:schottky} and identify $J$ with $J_B \le B$ via $b_i \mapsto b_{B, i}$ ($1 \le i \le 99$) and $w \mapsto w_B$, forming the amalgamated free product
+\[
+\Delta = A *_J B.
+\]
+
+\begin{lemma}[Malnormality of $J$ in $A$]\label{lem:malnormal}
+The subgroup $J$ is freely generated by $\{b_1, \dots, b_{99}, w\}$ and is malnormal in $A$: for every $g \in A \setminus J$, one has $J \cap g J g^{-1} = \{1\}$.
+\end{lemma}
+
+\begin{proof}
+Let $\cR_{100}$ be the rose with one vertex and $100$ oriented petal edges labeled $a, b_1, \dots, b_{99}$, so that $\pi_1(\cR_{100}) = A$. Construct a finite directed labeled graph $\cG_J$ immersed in $\cR_{100}$ by taking a base vertex $v_0$ with $99$ oriented loops at $v_0$ labeled $b_1, \dots, b_{99}$, together with an outer directed cycle of length $199$ starting and ending at $v_0$ that spells $w = a b_1 a b_2 \cdots a b_{99} a$, passing through $198$ distinct new vertices
+\[
+v_0 \xrightarrow{a} p_1 \xrightarrow{b_1} q_1 \xrightarrow{a} p_2 \xrightarrow{b_2} q_2 \xrightarrow{a} \cdots \xrightarrow{a} p_{99} \xrightarrow{b_{99}} q_{99} \xrightarrow{a} v_0.
+\]
+At $v_0$, the outgoing labels are $b_1, \dots, b_{99}$ (on the loops) and a single $a$ (to $p_1$), and the incoming labels are $b_1, \dots, b_{99}$ (on the loops) and a single $a$ (from $q_{99}$). Each vertex $p_i$ ($1 \le i \le 99$) has valence two, with one incoming $a$-edge and one outgoing $b_i$-edge; each $q_i$ has valence two, with one incoming $b_i$-edge and one outgoing $a$-edge. Thus $\cG_J \to \cR_{100}$ is an immersion (a folded graph) with $\pi_1(\cG_J, v_0) = J$. Its Euler characteristic is $199 - 298 = -99$, confirming that $\{b_1, \dots, b_{99}, w\}$ is a free basis of $J$.
+
+We claim that $J$ is malnormal in $A$ if and only if whenever $\gamma_1$ and $\gamma_2$ are two cyclically reduced closed immersed paths in $\cG_J$ spelling the same nonempty cyclically reduced word $W$ in $A$, one has $\gamma_1 = \gamma_2$ as paths. Indeed, if $g \in A \setminus J$ and $1 \neq W_0 \in J \cap g J g^{-1}$, write $W_0 = p W p^{-1}$ with $W$ cyclically reduced and nonempty, and let $\gamma_1$ be the cyclic reduction of the unique reduced loop at $v_0$ spelling $W_0$ (starting at a vertex $x_1$ reached from $v_0$ along $p$). Likewise $g^{-1} W_0 g \in J$ gives a reduced loop at $v_0$ whose cyclic reduction $\gamma_2$ spells the same word $W$ starting at a vertex $x_2$ reached from $v_0$ along $g^{-1} p$. If $\gamma_1 = \gamma_2$ as paths then $x_1 = x_2$, so tracing the reduced path for $p$ from $v_0$ to $x_1 = x_2$ and returning via the inverse of $g^{-1} p$ to $v_0$ gives a loop in $\cG_J$ at $v_0$ spelling $p (g^{-1} p)^{-1} = g$, contradicting $g \notin J$. Hence it suffices to verify $\gamma_1 = \gamma_2$.
+
+\emph{Case 1:} $W$ contains neither $a$ nor $a^{-1}$. In $\cG_J$, every $b_i$-edge is either a loop at $v_0$ or the isolated outer edge $p_i \xrightarrow{b_i} q_i$ whose endpoints $p_i \neq q_i$ have no other incident $b$-edges. Hence no reduced closed path of positive length reading only $b_i^{\pm 1}$ can visit any $p_i$ or $q_i$. Both $\gamma_1$ and $\gamma_2$ remain at $v_0$ and traverse the identical sequence of loops, so $\gamma_1 = \gamma_2$.
+
+\emph{Case 2:} $W$ contains at least one letter $a$ or $a^{-1}$. Reversing both $\gamma_1$ and $\gamma_2$ if necessary (replacing $W$ by $W^{-1}$), assume $W$ contains a positive letter $a$. Because every $a$-edge of $\cG_J$ lies on the outer cycle and every vertex $p_i, q_i$ has valence two, a reduced immersed path crossing any $a$-edge in the positive direction cannot backtrack or branch until reaching $v_0$, and since $\gamma_1$ is cyclically reduced, it must traverse the entire outer cycle $v_0 \to p_1 \to q_1 \to \cdots \to q_{99} \to v_0$ in the forward direction. Cyclically shifting both paths by the same amount, $W$ begins with the $3$-letter subword $b_1 a b_2$, and $\gamma_1$ begins along $p_1 \xrightarrow{b_1} q_1 \xrightarrow{a} p_2 \xrightarrow{b_2} q_2$. There are only two $b_1$-edges in $\cG_J$: the loop $v_0 \xrightarrow{b_1} v_0$ and the outer edge $p_1 \xrightarrow{b_1} q_1$. If $\gamma_2$ starts on the loop $v_0 \xrightarrow{b_1} v_0$, its next edge is the unique outgoing $a$-edge $v_0 \xrightarrow{a} p_1$, after which the only non-backtracking continuation is $p_1 \xrightarrow{b_1} q_1$ (labeled $b_1$, not $b_2$), a contradiction. Therefore $\gamma_2$ must also begin at $p_1$ along $p_1 \xrightarrow{b_1} q_1 \xrightarrow{a} p_2 \xrightarrow{b_2} q_2$. Because $\cG_J$ is folded, a reduced path is uniquely determined by its initial vertex and its label word $W$, so $\gamma_1 = \gamma_2$. Thus $J$ is malnormal in $A$.
+\end{proof}
+
+\begin{proposition}[Hyperbolicity and free-by-cyclic fibering of $\Delta$]\label{prop:delta}
+Set $b = k_0 + 99 M$. The amalgam $\Delta = A *_J B$ is torsion-free and word-hyperbolic, with $A$ and $B$ embedded as quasiconvex subgroups. The homomorphism $\chi : \Delta \to \ZZ$ defined by $\chi|_B = h$ and $\chi(a) = M$ is well defined and surjective, and its kernel $\ker \chi$ is a free group of rank $b$. Hence $\Delta \cong F_b \rtimes \ZZ$.
+\end{proposition}
+
+\begin{proof}
+Every finite subgroup of an amalgamated free product fixes a vertex in its Bass--Serre tree $T_\Delta$ and is conjugate into $A$ or $B$; since $A$ and $B$ are torsion-free, $\Delta$ is torsion-free.
+
+View $\Delta = A *_J B$ as the fundamental group of a graph of groups over a single edge of unit length with vertex groups $A, B$ and edge group $J$. Both vertex groups are word-hyperbolic; every finitely generated subgroup of a free group is quasiconvex, so $J \hookrightarrow A$ is quasiconvex, and $J \cong J_B \hookrightarrow B$ is quasiconvex by Lemma~\ref{lem:schottky}. Because $T_\Delta$ is bipartite with $A$-vertices alternating with $B$-vertices, every geodesic segment of length $3$ in $T_\Delta$ contains an interior $A$-vertex $v$ incident to two distinct edges $e, e'$ of the segment. Conjugating $v$ to the standard $A$-vertex, the pointwise stabilizer of $e \cup e'$ is conjugate to $J \cap g J g^{-1}$ for some $g \in A \setminus J$, which is trivial by Lemma~\ref{lem:malnormal}. Thus any two points of the $0$-hyperbolic tree $T_\Delta$ fixed by a nontrivial subgroup of $\Delta$ are at distance at most $2$. By Martin \cite[Theorem~1.2]{Mar17}, $\Delta$ is word-hyperbolic and $A, B$ embed as quasiconvex subgroups.
+
+For the height homomorphism, check compatibility on the generators of $J$: on $A$ we have $\chi(b_i) = 0 = h(b_{B, i})$ ($1 \le i \le 99$) and $\chi(w) = \chi(a b_1 \cdots a b_{99} a) = 100 M = h(w_B)$ by Lemma~\ref{lem:schottky}. Hence $\chi : \Delta \to \ZZ$ is a well-defined epimorphism (since $h(t) = 1$).
+
+To compute $\ker \chi$, eliminate the generators $b_1, \dots, b_{99}$ via their identifications with $b_{B, 1}, \dots, b_{B, 99} \in B$ to obtain
+\[
+\Delta = \langle B, a \mid a b_{B, 1} a b_{B, 2} \cdots a b_{B, 99} a = w_B \rangle.
+\]
+Realize $\Delta$ as the fundamental group of a connected $2$-complex $X_\Delta$ obtained from a $K(B, 1)$ complex $X_B$ (with basepoint $*$) by attaching a single oriented loop $\alpha$ (representing $a$) at $*$ and a single $2$-cell $D$ whose boundary spells $a b_{B, 1} a b_{B, 2} \cdots a b_{B, 99} a w_B^{-1}$. Let $\widetilde{X}_\Delta \to X_\Delta$ be the infinite cyclic covering corresponding to $\ker \chi$. Because $\chi|_B = h : B \to \ZZ$ is surjective, the preimage $\widetilde{X}_B$ of $X_B$ in $\widetilde{X}_\Delta$ is connected, with $\pi_1(\widetilde{X}_B) = \ker h = F_{k_0}$, and its fiber over $*$ consists of vertices $\{*_n : n \in \ZZ\}$ indexed by height so that a lift of a loop $\gamma$ in $X_B$ starting at $*_n$ ends at $*_{n + h(\gamma)}$. The lifts of $\alpha$ are directed edges $\alpha_n$ from $*_n$ to $*_{n + M}$ ($n \in \ZZ$). For each $n \in \ZZ$, the lift $D_n$ of $D$ starting at $*_n$ has boundary word traversing the $\alpha$-edges
+\[
+\alpha_n, \; \alpha_{n+M}, \; \alpha_{n+2M}, \; \dots, \; \alpha_{n+99M}
+\]
+in increasing order, interspersed with paths inside $\widetilde{X}_B$ connecting the vertices at heights $n + j M$ (since $h(b_{B, j}) = 0$) and returning from $*_{n + 100 M}$ to $*_n$ along the lift of $w_B^{-1}$ inside $\widetilde{X}_B$.
+
+Choosing a spanning tree $T_B$ of the $1$-skeleton of $\widetilde{X}_B$ containing all vertices $\{*_n : n \in \ZZ\}$ and collapsing $T_B$ to a single vertex presents $\ker \chi = \pi_1(\widetilde{X}_\Delta)$ on the free generators of $\pi_1(\widetilde{X}_B) \cong F_{k_0}$ together with $\{a_n : n \in \ZZ\}$ (corresponding to $\alpha_n$), subject to the relations $R_n$ ($n \in \ZZ$) from $\partial D_n$:
+\[
+R_n : \quad a_n \beta_{n, 1} a_{n+M} \beta_{n, 2} \cdots \beta_{n, 99} a_{n+99M} = \omega_n,
+\]
+where each $\beta_{n, j}$ and $\omega_n$ lies in $\pi_1(\widetilde{X}_B) \cong F_{k_0}$. Retain the generators of $F_{k_0}$ together with the $99 M$ generators $\{a_m : 0 \le m < 99 M\}$, and eliminate all other $a_n$ in two non-interfering unidirectional sweeps:
+\begin{itemize}[leftmargin=2em]
+\item For $n = 0, 1, 2, \dots$ in increasing order, $R_n$ expresses its strictly highest-index generator $a_{n + 99 M}$ as a word in $F_{k_0}$ and $\{a_m : 0 \le m < n + 99 M\}$. By induction on $n \ge 0$, every $a_k$ with $k \ge 99 M$ is uniquely expressed in terms of $F_{k_0}$ and $\{a_m : 0 \le m < 99 M\}$, eliminating $R_n$ ($n \ge 0$).
+\item For $n = -1, -2, -3, \dots$ in decreasing order, $R_n$ expresses its strictly lowest-index generator $a_n$ as a word in $F_{k_0}$ and $\{a_m : n < m \le n + 99 M\}$. Since $n + 99 M < 99 M$ for all $n \le -1$, every index on the right-hand side already lies in $\{n + 1, \dots, 99 M - 1\}$. By induction on $-n \ge 1$, every $a_n$ with $n < 0$ is uniquely expressed in terms of $F_{k_0}$ and $\{a_m : 0 \le m < 99 M\}$, eliminating $R_n$ ($n < 0$).
+\end{itemize}
+Because every relation $R_n$ ($n \in \ZZ$) is used once to eliminate a distinct generator outside $F_{k_0} \cup \{a_0, \dots, a_{99M - 1}\}$ and every substitution terminates in finitely many steps, this yields mutually inverse homomorphisms between $\ker \chi$ and $F_{k_0} * F(a_0, \dots, a_{99M - 1}) \cong F_b$. Since $\chi$ maps onto $\ZZ$, the extension $1 \to \ker \chi \to \Delta \to \ZZ \to 1$ splits, giving $\Delta \cong F_b \rtimes \ZZ$.
+\end{proof}
+
+\subsection{Two Cyclic HNN Layers, Finite Amalgams, and Structural Properties}\label{subsec:hnn-layers}
+
+We now perform two successive cyclic HNN extensions on $\Delta$ to introduce a spectral-gap free subgroup $F = \langle s_1, s_2 \rangle$ and a primitive height-one amalgamating element $y_1$ without altering the Bernoulli cost.
+
+Because $\Delta$ is non-elementary word-hyperbolic (it contains $F_2$) and $\ker \chi \trianglelefteq \Delta$ has abelian quotient $\ZZ$, Delzant's lemma \cite[Lemma~3.4]{LL00} guarantees that the height-one coset $\chi^{-1}(1)$ contains infinitely many distinct $\Delta$-conjugacy classes. Choose eight elements
+\[
+u_1, v_1, u_2, v_2, u_3, v_3, u_4, v_4 \in \chi^{-1}(1)
+\]
+representing eight pairwise distinct $\Delta$-conjugacy classes. Form the first HNN layer
+\[
+\Delta^{(1)} = \langle \Delta, y_1, y_2, y_3, y_4 \mid y_j u_j y_j^{-1} = v_j \ (1 \le j \le 4) \rangle,
+\]
+and then the second HNN layer
+\[
+G = \langle \Delta^{(1)}, s_1, s_2 \mid s_1 y_1 s_1^{-1} = y_2, \ s_2 y_3 s_2^{-1} = y_4 \rangle.
+\]
+For each integer $m \ge 1$, form the finite amalgam of $m$ copies $G_1, \dots, G_m$ of $G$ along the common cyclic subgroup $\langle y_1 \rangle$ (identifying $y_{1, 1} = y_{2, 1} = \dots = y_{m, 1} =: y_1$; in particular $G^{(1)} = G$):
+\[
+G^{(m)} = G_1 *_{\langle y_1 \rangle} G_2 *_{\langle y_1 \rangle} \cdots *_{\langle y_1 \rangle} G_m,
+\]
+and form the countable torsion-free increasing union (equivalently, the countable amalgam over $\langle y_1 \rangle$)
+\[
+G_\infty = \bigcup_{m=1}^{\infty} G^{(m)} = *_{\langle y_1 \rangle, \, i \ge 1} G_i.
+\]
+
+\begin{proposition}[Hyperbolicity, cubulation, virtual specialness, $\ZZ$-linearity, Haagerup property, and vanishing $L^2$-Betti numbers]\label{prop:structure}
+Let $r_0 = b + 6 = k_0 + 99 M + 6$. Then:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+\item The height homomorphism $\chi : \Delta \to \ZZ$ extends uniquely to epimorphisms $\chi : G \to \ZZ$, $\chi : G^{(m)} \to \ZZ$, and $\chi : G_\infty \to \ZZ$ by setting $\chi(y_{i, j}) = 1$ ($1 \le j \le 4$) and $\chi(s_{i, 1}) = \chi(s_{i, 2}) = 0$. One has $\ker(\chi|_G) \cong F_{r_0}$, $\ker(\chi|_{G^{(m)}}) \cong F_{m r_0}$ for every $m \ge 1$, and $\ker(\chi|_{G_\infty}) \cong F_\infty$.
+\item Every group $G^{(m)}$ ($m \ge 1$) is torsion-free, word-hyperbolic, finite-rank free-by-cyclic ($G^{(m)} \cong F_{m r_0} \rtimes \ZZ$), admits a finite $2$-dimensional classifying space $K(G^{(m)}, 1)$, acts freely and cocompactly on a $\CAT$ cube complex, is virtually compact special, is residually finite, embeds faithfully into $\SL_{N_m}(\ZZ)$ for some $N_m \ge 1$, and has the Haagerup property (a-T-menability).
+\item All $L^2$-Betti numbers vanish for every finite prefix and for the countable union: $\beta_p^{(2)}(G^{(m)}) = 0$ and $\beta_p^{(2)}(G_\infty) = 0$ for all $p \ge 0$ and all $m \ge 1$.
+\item On $G$ (and on every $G^{(m)}$ and $G_\infty$), there exist two auxiliary homomorphisms:
+\begin{itemize}[leftmargin=1.5em]
+\item the $y$-height homomorphism $\psi_y : G_\infty \to \ZZ$ sending $\Delta_i \mapsto 0$, $s_{i, 1}, s_{i, 2} \mapsto 0$, and $y_{i, j} \mapsto 1$ for all $i \ge 1$ and $1 \le j \le 4$;
+\item the retraction $\rho_F : G_\infty \to F = \langle s_{1, 1}, s_{1, 2} \rangle \cong F_2$ sending $s_{1, 1} \mapsto s_{1, 1}$, $s_{1, 2} \mapsto s_{1, 2}$, and killing $\Delta_i$, $y_{i, j}$ ($i \ge 1$, $1 \le j \le 4$), and $s_{i, 1}, s_{i, 2}$ ($i \ge 2$).
+\end{itemize}
+In particular, in $G_\infty$ (and every $G^{(m)}$), every conjugate of $\Delta_i$ meets both $\langle y_1 \rangle$ and $F$ trivially.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Observe first that any element $z$ of height $1$ in a torsion-free word-hyperbolic group $H$ with an epimorphism $\chi : H \to \ZZ$ is primitive (if $z = w^q$, then $1 = \chi(z) = q \chi(w)$ forces $q = \pm 1$). In a torsion-free word-hyperbolic group, every nonidentity element has infinite cyclic centralizer and unique roots, and every primitive element generates a maximal cyclic subgroup, which is both quasiconvex and malnormal.
+
+\emph{Stage 1 ($\Delta^{(1)}$).} Each $z \in \{u_1, v_1, \dots, u_4, v_4\}$ has $\chi(z) = 1$, so $\langle z \rangle$ is maximal cyclic, malnormal, and quasiconvex in $\Delta$. No two distinct elements $z, z'$ in this $8$-element list generate conjugate-commensurable subgroups: if $g z^p g^{-1} = (z')^q$ with $p, q \neq 0$, applying $\chi$ gives $p = q$, and unique roots in torsion-free hyperbolic $\Delta$ give $g z g^{-1} = z'$, contradicting that $z$ and $z'$ represent distinct $\Delta$-conjugacy classes. (Likewise $g z g^{-1} = (z')^{-1}$ is ruled out because $\chi(g z g^{-1}) = 1 \neq -1 = \chi((z')^{-1})$.) In the Bass--Serre tree $T_1$ of the $4$-loop HNN extension $\Delta^{(1)}$, any two distinct edges incident to a common vertex have stabilizers in the vertex group conjugate to two distinct edge subgroups among the $8$ listed subgroups, or distinct coset conjugates of the same subgroup; in either case their intersection is trivial by pairwise non-commensurability and malnormality. Thus any two points of $T_1$ fixed by a nontrivial subgroup are at distance at most $1$. Subdividing each of the $4$ HNN loops into a $3$-edge simplicial cycle yields a finite simplicial graph of groups whose universal cover is a subdivided tree (hence $0$-hyperbolic) in which any two points fixed by a nontrivial subgroup are at distance at most $3$. By Martin \cite[Theorem~1.2]{Mar17}, $\Delta^{(1)}$ is word-hyperbolic; it is torsion-free because every finite subgroup fixes a vertex of $T_1$ and $\Delta$ is torsion-free.
+
+Since $\chi(u_j) = \chi(v_j) = 1$, $\chi$ extends to $\Delta^{(1)}$ by $\chi(y_j) = 1$. On the Bass--Serre tree $T_1$, since $\chi(\Delta) = \ZZ$ and $\chi(\langle u_j \rangle) = \ZZ$ with $\langle u_j \rangle \cap \ker \chi = \{1\}$, the subgroup $\ker(\chi|_{\Delta^{(1)}})$ acts with one vertex orbit (stabilizer $\ker(\chi|_\Delta) \cong F_b$ by Proposition~\ref{prop:delta}), four edge orbits, and trivial edge stabilizers. By Bass--Serre theory, $\ker(\chi|_{\Delta^{(1)}}) \cong F_b * F_4 \cong F_{b + 4}$.
+
+\emph{Stage 2 ($G$).} Define the $y$-exponent projection $\alpha : \Delta^{(1)} \to \ZZ^4$ sending $\Delta \mapsto 0$ and $y_j \mapsto e_j$ (the $j$-th standard basis vector of $\ZZ^4$); every relation $y_j u_j y_j^{-1} = v_j$ maps to $e_j + 0 - e_j = 0$, so $\alpha$ is well defined. Each $y_j$ has $\chi(y_j) = 1$, hence generates a maximal cyclic, malnormal, quasiconvex subgroup of the torsion-free word-hyperbolic group $\Delta^{(1)}$. For $i \neq j$, if $g y_i^p g^{-1} = y_j^q$ with $p, q \neq 0$, applying $\alpha$ yields $p e_i = q e_j$, impossible. Thus $\langle y_1 \rangle, \dots, \langle y_4 \rangle$ are pairwise non-commensurable maximal cyclic subgroups of $\Delta^{(1)}$. Subdividing each of the two HNN loops into a $3$-edge simplicial cycle yields a finite simplicial graph of groups whose universal cover is a subdivided tree in which any two points fixed by a nontrivial subgroup are at distance at most $3$; Martin \cite[Theorem~1.2]{Mar17} therefore proves that $G$ is word-hyperbolic, and $G$ is torsion-free because every finite subgroup fixes a vertex of $T_2$ and $\Delta^{(1)}$ is torsion-free.
+
+Extending $\chi$ to $G$ by $\chi(s_1) = \chi(s_2) = 0$ is well defined because $\chi(y_1) = \cdots = \chi(y_4) = 1$. On the Bass--Serre tree $T_2$ of the second HNN layer, $\chi(\Delta^{(1)}) = \chi(\langle y_1 \rangle) = \chi(\langle y_3 \rangle) = \ZZ$ and $\langle y_1 \rangle \cap \ker \chi = \langle y_3 \rangle \cap \ker \chi = \{1\}$. Thus $\ker(\chi|_G)$ acts on $T_2$ with one vertex orbit (stabilizer $F_{b + 4}$), two edge orbits, and trivial edge stabilizers, yielding $\ker(\chi|_G) \cong F_{b + 4} * F_2 \cong F_{r_0}$.
+
+\emph{Stage 3 ($G^{(m)}$ and $G_\infty$).} We proceed by induction on $m \ge 1$, the base case $m = 1$ ($G^{(1)} = G$) having just been established. For $m \ge 2$, write $G^{(m)} = G^{(m-1)} *_{\langle y_1 \rangle} G_m$. Since $\chi(y_1) = 1$ in both torsion-free hyperbolic factors $G^{(m-1)}$ and $G_m$, $\langle y_1 \rangle$ is maximal cyclic, malnormal, and quasiconvex in both. Hence any two points of the Bass--Serre tree of $G^{(m-1)} *_{\langle y_1 \rangle} G_m$ fixed by a nontrivial subgroup are at distance at most $1$, so Martin \cite[Theorem~1.2]{Mar17} proves that $G^{(m)}$ is word-hyperbolic, while torsion-freeness follows because every finite subgroup fixes a vertex and both factors are torsion-free. On the same Bass--Serre tree, $\chi(G^{(m-1)}) = \chi(G_m) = \chi(\langle y_1 \rangle) = \ZZ$ and $\langle y_1 \rangle \cap \ker \chi = \{1\}$, so $\ker(\chi|_{G^{(m)}})$ acts with two vertex orbits (stabilizers $\ker(\chi|_{G^{(m-1)}})$ and $\ker(\chi|_{G_m})$), one edge orbit, and trivial edge stabilizer. By induction, $\ker(\chi|_{G^{(m)}}) \cong F_{m r_0}$ and $G^{(m)} \cong F_{m r_0} \rtimes \ZZ$. Taking the increasing union gives $\ker(\chi|_{G_\infty}) = \bigcup_{m \ge 1} \ker(\chi|_{G^{(m)}}) \cong F_\infty$ (each $F_{(m-1)r_0}$ is a free factor of $F_{m r_0}$). This proves~(1).
+
+\emph{Structural consequences for $G^{(m)}$.} Fix $m \ge 1$, and write $R_m = \bigvee_{m r_0} S^1$ for the finite rose with fundamental group $\ker(\chi|_{G^{(m)}}) \cong F_{m r_0}$. Realize the monodromy automorphism of $F_{m r_0}$ by a cellular self-map $f : R_m \to R_m$ fixing the base vertex, and form its finite $2$-dimensional cellular mapping torus $T_f = (R_m \times [0, 1]) / ((x, 1) \sim (f(x), 0))$, which has $\pi_1(T_f) \cong G^{(m)}$. We verify that $T_f$ is aspherical: the infinite cyclic covering $\widetilde{T}_f \to T_f$ corresponding to $\ker \chi$ is the two-sided mapping telescope obtained by gluing copies $R_m \times [n, n+1]$ ($n \in \ZZ$) via identifying $(x, n+1)$ in copy $n$ with $(f(x), n+1)$ in copy $n+1$. Any continuous map $S^q \to \widetilde{T}_f$ ($q \ge 2$) has compact image, hence lands in a finite sub-telescope $\bigcup_{n=a}^{b-1} R_m \times [n, n+1]$, which strong deformation retracts onto its terminal rose $R_m \times \{b\}$. Because $\pi_q(R_m) = 0$ for every $q \ge 2$, every such map is nullhomotopic; thus $\pi_q(T_f) \cong \pi_q(\widetilde{T}_f) = 0$ for all $q \ge 2$, and the universal cover of $T_f$ is contractible by Whitehead's theorem. Therefore $T_f$ is a finite $2$-dimensional $K(G^{(m)}, 1)$.
+
+By Hagen--Wise \cite[Theorem~A]{HW15}, every word-hyperbolic finite-rank free-by-cyclic group acts freely and cocompactly on a $\CAT$ cube complex $X_m$. By Agol \cite[Theorem~1.1]{Ago13}, $G^{(m)}$ has a finite-index subgroup acting specially on $X_m$, so $G^{(m)}$ is virtually compact special; passing to a further finite-index cover via Haglund--Wise \cite[Proposition~3.10]{HW08} (using compactness) if necessary to ensure $A$-specialness, we obtain a finite-index subgroup $H_m \le G^{(m)}$ whose quotient cube complex $X_m / H_m$ admits a local isometry into the Salvetti complex of a finitely generated right-angled Artin group $A_\Lambda$ by \cite[Theorem~4.2]{HW08}. Lifting this local isometry to the $\CAT$ universal covers yields a faithful embedding $H_m \hookrightarrow A_\Lambda$. Every finitely generated right-angled Artin group embeds into a right-angled Coxeter group and hence faithfully into $\GL_k(\ZZ)$ (\cite{DJ00,HW99}; cf.\ \cite[p.~2]{HW15}). Inducing a faithful representation $\rho : H_m \hookrightarrow \GL_k(\ZZ)$ along the finite index $\ell_m = [G^{(m)} : H_m]$ produces a faithful representation $\Ind_{H_m}^{G^{(m)}}(\rho) : G^{(m)} \hookrightarrow \GL_{\ell_m k}(\ZZ)$, and sending $M \mapsto \diag(M, \det M)$ embeds $G^{(m)}$ faithfully into $\SL_{\ell_m k + 1}(\ZZ)$ (since $\det M \in \{\pm 1\}$ implies $(\det M)^2 = 1$). By Malcev's theorem (or directly via congruence quotients of $\SL_{N_m}(\ZZ)$, or virtual embedding into a right-angled Artin group), $G^{(m)}$ is residually finite. Because $G^{(m)}$ acts freely and cocompactly on the $\CAT$ cube complex $X_m$, the combinatorial hyperplane distance $\ell(g) = D(o, g o)$ is proper and conditionally negative definite by Niblo--Reeves \cite[Section~3, pp.~5--6]{NR97} (verified explicitly for any such free cocompact cubical action in Section~\ref{subsec:gaussian-mixing}), so $G^{(m)}$ has the Haagerup property (a-T-menability). This proves~(2).
+
+\emph{Vanishing $L^2$-Betti numbers.} For each $m \ge 1$, the cellular self-map $f : R_m \to R_m$ of the finite CW-complex $R_m$ produces the mapping torus $T_f$ together with the isomorphism $\pi_1(T_f) \cong G^{(m)}$ and the height epimorphism $\chi : G^{(m)} \to \ZZ$. By L\"uck \cite[Theorem~1.39]{Luc02}, $\beta_p^{(2)}(G^{(m)}) = \beta_p^{(2)}(T_f) = 0$ for every $p \ge 0$. Because $G_\infty = \bigcup_{m \ge 1} G^{(m)}$ is the directed union of the subgroups $G^{(m)}$, L\"uck \cite[Theorem~7.2(3)]{Luc02} yields $\beta_p^{(2)}(G_\infty) = 0$ for every $p \ge 0$. This proves~(3).
+
+\emph{Auxiliary homomorphisms.} On each copy $G_i$, the map $\psi_y$ satisfies $\psi_y(y_{i, j} u_{i, j} y_{i, j}^{-1}) = 1 + 0 - 1 = 0 = \psi_y(v_{i, j})$ and $\psi_y(s_{i, 1} y_{i, 1} s_{i, 1}^{-1}) = 0 + 1 - 0 = 1 = \psi_y(y_{i, 2})$ (and likewise for $s_{i, 2}$), and all copies agree on $y_1$ via $\psi_y(y_1) = 1$; thus $\psi_y : G_\infty \to \ZZ$ is well defined. Similarly, $\rho_F : G_\infty \to F$ kills all $\Delta_i$, $y_{i, j}$, and $s_{i, k}$ ($i \ge 2$), respecting every HNN relation and amalgam identification. Since $\psi_y(\Delta_i) = \{0\}$ while $\psi_y$ is injective on $\langle y_1 \rangle$, every conjugate $g \Delta_i g^{-1}$ lies in $\ker \psi_y$ and meets $\langle y_1 \rangle$ trivially. Since $\rho_F(\Delta_i) = \{1\}$ while $\rho_F|_F = \id_F$, every conjugate $g \Delta_i g^{-1}$ lies in $\ker \rho_F$ and meets $F$ trivially. This proves~(4).
+\end{proof}
+
+\section{Bernoulli Cost Lower Bound, Finite-Deployment Amalgam Formula, and Continuous Spectral-Gap Spectra}\label{sec:spectra}
+
+When $Y \subset Z$ is a Borel complete section for a countable measure-preserving equivalence relation $\cR$ on a finite measure space $(Z, \lambda)$, Gaboriau's induction formula \cite[Proposition~II.6]{Gab00} in unnormalized form reads
+\[
+C_\lambda(\cR) = \lambda(Z \setminus Y) + C_{\lambda|_Y}(\cR|_Y),
+\]
+equivalently $C_\lambda(\cR) - \lambda(Z) = \lambda(Y)(C_{\lambda_Y}(\cR|_Y) - 1)$ for the normalized probability measure $\lambda_Y = \lambda|_Y / \lambda(Y)$.
+
+\subsection{Uniform Bernoulli Cost Lower Bound for \texorpdfstring{$\Delta$}{Delta} and \texorpdfstring{$G$}{G}}\label{subsec:bernoulli-bound}
+
+\begin{proposition}[Bernoulli cost gap of $\Delta$ and $G$]\label{prop:bernoulli-gap}
+Let $K = e^{96} 96^{99} / 95^{95}$, choose $0 < \alpha < 1/200$ with $K \alpha^3 < 1/2$, and set $\eta = \alpha / 100 > 0$. For the torsion-free hyperbolic free-by-cyclic groups $\Delta$ and $G$ of Section~\ref{sec:groups}, the nonatomic Bernoulli shifts satisfy
+\[
+c := \Cost(\Bernoulli(G)) = \Cost(\Bernoulli(\Delta)) \ge 1 + \eta > 1.
+\]
+\end{proposition}
+
+\begin{proof}
+Let $X_0 = [0, 1]^\Delta$ with product Lebesgue measure $\mu$ be the standard left Bernoulli shift of $\Delta = A *_J B$ (which is measurably conjugate via inversion $g \mapsto g^{-1}$ to the standard right Bernoulli shift and defines the identical orbit relation), and let $X \subseteq X_0$ be the invariant conull set of points with trivial stabilizer. Because $\Delta = A *_J B$ is finitely generated and $J \cong F_{100}$ is infinite, OpenAI \cite[Proposition~4.1]{OAI26} applies verbatim to the essentially free p.m.p.\ action of $\Delta$ on $(X, \mu)$ and yields
+\[
+\Cost(\Delta, X) \ge 1 + \delta_X,
+\]
+where $\delta_X$ is the infimum of $C_\mu(\Phi)$ over all graphings $\Phi$ on $X$ that generate $\cR_A$ together with the supplied relation $\cR_J$.
+
+Inspect the restriction of the Bernoulli action of $\Delta$ on $X_0 = [0, 1]^\Delta$ to $A \le \Delta$. Choosing right coset representatives for $A \backslash \Delta$ identifies $[0, 1]^\Delta \cong ([0, 1]^{A \backslash \Delta})^A$ equivariantly as a standard $A$-Bernoulli shift with nonatomic base space $[0, 1]^{A \backslash \Delta}$. By Borel isomorphism of standard nonatomic probability spaces, this restricted $A$-action is measurably conjugate to the standard $A$-Bernoulli shift $[0, 1]^A$, and therefore also conjugate to the restriction to $A$ of the Bernoulli shift of the group $A *_J (J \times \ZZ)$ in \cite{OAI26}. Because $\delta_X$ depends solely on the isomorphism class of the restricted $A$-action and the subgroup $J \le A$, the transfer inequality \cite[Proposition~5.1]{OAI26}, the finite permutation models \cite[Proposition~5.2]{OAI26}, the deterministic rank bound \cite[Theorem~7.1]{OAI26}, and the concluding comparison \cite[Section~8]{OAI26} apply unchanged to yield $\delta_X \ge \eta$, hence $\Cost(\Bernoulli(\Delta)) \ge 1 + \eta$.
+
+Finally, pass from $\Delta$ to $G$ through the two cyclic HNN layers of Section~\ref{subsec:hnn-layers}. Recall that for any essentially free p.m.p.\ action of a group HNN extension $K = \langle K_1, y \mid y A y^{-1} = B \rangle$ on a standard probability space $(X, \mu)$ with $K_1$ finitely generated (hence $C_\mu(\cR_{K_1}) < \infty$) and $A \cong B$ infinite cyclic, the orbit relation $\cR_K$ is the relation-level HNN extension of $\cR_{K_1}$ over the hyperfinite subrelation $\cR_A$ via the full-domain transformation $y$ on $X$ (analogously to \cite[Exemple~IV.8]{Gab00}), so \cite[Corollaire~IV.25]{Gab00} applies with $\mu(X) = 1$ and $C_\mu(\cR_A) = 1$ \cite[Proposition~III.3]{Gab00} to give $\Cost(K, X) = \Cost(K_1, X)$. Let $Y_G = [0, 1]^G$ be the nonatomic Bernoulli shift of $G$. Its restriction to every subgroup $H \le G$ is a nonatomic Bernoulli shift of $H$ (by coset grouping), and every finitely generated subgroup has finite cost. Applying \cite[Corollaire~IV.25]{Gab00} inductively four times across the first HNN layer $\Delta^{(1)}$ (once per stable letter $y_j$) gives
+\[
+\Cost(\Bernoulli(\Delta^{(1)})) = \Cost(\Bernoulli(\Delta)) + 4(1 - 1) = \Cost(\Bernoulli(\Delta)).
+\]
+Applying \cite[Corollaire~IV.25]{Gab00} twice more for the second HNN layer $G$ (over $\langle y_1 \rangle$ and $\langle y_3 \rangle$, again hyperfinite of cost $1$) gives
+\[
+c = \Cost(\Bernoulli(G)) = \Cost(\Bernoulli(\Delta^{(1)})) = \Cost(\Bernoulli(\Delta)) \ge 1 + \eta. \qedhere
+\]
+\end{proof}
+
+\subsection{Finite-Deployment Amalgam Lemma and Exact Countable Amalgam Cost}\label{subsec:finite-deployment}
+
+Gaboriau's amalgamated-product formula \cite[Th\'eor\`eme~IV.15]{Gab00} requires both factors to have finite cost. To handle countable amalgams whose total cost may be infinite, we give a complete self-contained proof of the finite-deployment lower bound requiring no finite-cost hypothesis on the complementary factor (cf.\ \cite[Remark~2.29]{Gab25}).
+
+\begin{lemma}[Finite-deployment amalgam lower bound]\label{lem:finite-deployment}
+Let $\Gamma = A *_J B$ be a countable amalgamated free product acting freely and p.m.p.\ on a standard probability space $(X, \mu)$. Assume that $A$ is finitely generated and $J$ is amenable. Then
+\[
+\Cost(\Gamma, X) \ge \Cost(A, X),
+\]
+with no finiteness hypothesis on $\Cost(B, X)$ or $\Cost(\Gamma, X)$.
+\end{lemma}
+
+\begin{proof}
+If $A$ is trivial then $\Cost(A, X) = 0 \le \Cost(\Gamma, X)$ is immediate, and if $\Cost(\Gamma, X) = \infty$ there is nothing to prove. Assume $A$ is nontrivial and $\Cost(\Gamma, X) < \infty$, and fix $\varepsilon > 0$. Choose a graphing $\Psi$ generating $\cR_\Gamma$ with $C_\mu(\Psi) < \Cost(\Gamma, X) + \varepsilon / 2$. Partitioning each partial bijection of $\Psi$ into countably many pieces on which it acts by a single element of $\Gamma$ and dropping any identity pieces (which contribute nothing to the generated relation), write $\Psi = \{(E_k, \gamma_k)\}_{k \ge 1}$ with $\gamma_k \in \Gamma \setminus \{1\}$ and $\sum_{k \ge 1} \mu(E_k) < \Cost(\Gamma, X) + \varepsilon / 2$. Let $\{a_1, \dots, a_s\} \subseteq A \setminus \{1\}$ be a finite generating set of $A$. Because $\Psi$ generates $\cR_\Gamma$ on a conull set, for each $1 \le r \le s$ the set of points $x \in X$ connected to $a_r x$ by finite paths using only the first $N$ edges $\{(E_k, \gamma_k)\}_{k=1}^N$ exhausts $X$ up to a null set as $N \to \infty$. Choose $N$ large enough that for every $1 \le r \le s$, the exceptional set $F_r \subset X$ of points not connected to $a_r x$ by $\{(E_k, \gamma_k)\}_{k=1}^N$ has measure $\mu(F_r) < \varepsilon / (2s)$. Set
+\[
+\Phi = \{(E_k, \gamma_k)\}_{k=1}^N \cup \{(F_r, a_r)\}_{r=1}^s.
+\]
+Then $\Phi$ is a finite family of restrictions of nonidentity group translations with total cost $c_0 := C_\mu(\Phi) < \Cost(\Gamma, X) + \varepsilon$, whose generated equivalence relation on $X$ contains $\cR_A$ (passing to a $\Gamma$-invariant conull subset throughout). We do not require $\Phi$ to generate $\cR_\Gamma$.
+
+We now perform finite-sheet subdivision following the deployment mechanism of \cite[Section~4.1]{OAI26}. Write each element $\gamma \neq 1$ occurring in $\Phi$ as a fixed finite word $\gamma = g_L \cdots g_2 g_1$ of length $L = L(e) \ge 1$ with each letter $g_t \in (A \cup B) \setminus \{1\}$. For each edge $e = (E, \gamma) \in \Phi$ with $L(e) \ge 2$, adjoin $L - 1$ disjoint Borel copies $E^{(1)}, \dots, E^{(L-1)}$ of $E$ (equipped with the measure $\mu|_E$) as intermediate sheets outside $X$; for $L(e) = 1$, adjoin no intermediate sheets and keep the single translation $(E, g_1)$ on $X$ directly. Let $(Z, \lambda)$ be the resulting finite measure space, equal to the disjoint union of $X$ and all intermediate sheets (so $\lambda|_X = \mu$ and $1 \le \lambda(Z) < \infty$). Define the Borel projection $P : Z \to X$ to be the identity on $X$, and on the intermediate sheet $E^{(t)}$ ($1 \le t \le L-1$) associated with $e = (E, g_L \cdots g_1)$ send the copy of $x \in E$ to $(g_t \cdots g_1) x \in X$. On each sheet, $P$ is a measure-preserving Borel injection into $X$.
+
+Replace each edge $e = (E, g_L \cdots g_1) \in \Phi$ with $L \ge 2$ by the chain of $L$ subdivided partial bijections
+\[
+E \xrightarrow{g_1} E^{(1)} \xrightarrow{g_2} E^{(2)} \xrightarrow{g_3} \cdots \xrightarrow{g_{L-1}} E^{(L-1)} \xrightarrow{g_L} \gamma E \subset X,
+\]
+where each arrow maps the copy of $x$ to the next copy of $x$ (and the final arrow maps the copy of $x$ in $E^{(L-1)}$ to $\gamma x \in X$), while keeping each edge with $L = 1$ as the single arrow $E \xrightarrow{g_1} g_1 E \subset X$. Each subdivided arrow is measure-preserving with domain measure $\mu(E)$ and satisfies $P(\phi(z)) = g_t P(z)$ for its assigned letter $g_t \in A \cup B$. Color each arrow $A$ if $g_t \in A$ and $B$ if $g_t \in B \setminus A$. Replacing $e$ by $L$ arrows increases the graphing cost by $(L - 1)\mu(E)$, which equals the exact sum of the measures of the $L - 1$ new sheets created for $e$ (and $0$ when $L = 1$). Summing over the finite family $\Phi$, let $\cQ$ be the equivalence relation on $(Z, \lambda)$ generated by all subdivided arrows; then
+\[
+C_\lambda(\cQ) \le c_0 + \lambda(Z) - 1,
+\]
+and every $\cQ$-equivalence class meets $X$ (since every intermediate sheet connects directly to $X$ along its chain).
+
+Pull back $\cR_A, \cR_B, \cR_J$ along $P$ and intersect with $\cQ$:
+\[
+\cU = \cQ \cap P^{-1}(\cR_A), \qquad \cV = \cQ \cap P^{-1}(\cR_B), \qquad \cS = \cQ \cap P^{-1}(\cR_J).
+\]
+Because $Z$ is a finite union of sheets on each of which $P$ is a measure-preserving Borel injection, $\cU, \cV, \cS$ are countable measure-preserving equivalence relations on $(Z, \lambda)$, and $\cS = \cU \cap \cV$ (since $A \cap B = J$ and the $\Gamma$-action on $X$ is free). Because $J$ is amenable, $\cR_J$ is hyperfinite \cite{OW80}; its finite-sheet pullback $P^{-1}(\cR_J)$ is hyperfinite, and therefore its subrelation $\cS$ is hyperfinite.
+
+We verify three structural properties of $(\cQ, \cU, \cV, \cS)$:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+\item \emph{Free-product decomposition $\cQ = \cU *_{\cS} \cV$.} Since every subdivided arrow lies in $\cU \cup \cV$, the join $\cU \vee \cV$ equals $\cQ$. Suppose $z_0, z_1, \dots, z_k = z_0$ is a closed chain of even length $k \ge 2$ alternating between $\cU \setminus \cS$ and $\cV \setminus \cS$ (with its first and last steps in opposite factors). For each $i$, there is a unique element $h_i \in (A \setminus J) \cup (B \setminus J)$ (alternating between $A \setminus J$ and $B \setminus J$) with $P(z_i) = h_i P(z_{i-1})$. By the normal form theorem for $\Gamma = A *_J B$, the product $h_k \cdots h_1$ is a nonidentity element of $\Gamma$ fixing $P(z_0)$, contradicting freeness of the $\Gamma$-action on $X$. Hence $\cQ = \cU *_{\cS} \cV$.
+
+\item \emph{Finiteness of $C_\lambda(\cU)$ and $C_\lambda(\cV)$.} Let $\cU_0 \subseteq \cU$ be the subrelation generated by $\cS$ and the finitely many $A$-colored subdivided arrows, and let $\cV_0 \subseteq \cV$ be generated by $\cS$ and the finitely many $B$-colored subdivided arrows. Suppose for contradiction that $(z, z') \in \cU \setminus \cU_0$. Because $(z, z') \in \cQ = \cU_0 \vee \cV_0$, choose a shortest chain $z = w_0, w_1, \dots, w_m = z'$ alternating between $\cU_0 \setminus \cS$ and $\cV_0 \setminus \cS$ (note $m \ge 1$ since $(z, z') \notin \cS$). If $m = 1$, then $(z, z') \in \cV_0 \setminus \cS \subseteq \cV \setminus \cS$, contradicting $\cU \cap \cV = \cS$. If $m \ge 2$, then projecting via $P$ yields a reduced alternating word $h_m \cdots h_1$ in $A \setminus J$ and $B \setminus J$ of length $m \ge 2$ whose product equals the element $a \in A$ satisfying $P(z') = a P(z)$, impossible by the amalgam normal form theorem. Thus $\cU = \cU_0$, and symmetrically $\cV = \cV_0$. Because $\cS$ is hyperfinite (hence $C_\lambda(\cS) \le \lambda(Z) < \infty$) and there are only finitely many subdivided arrows on $(Z, \lambda)$, both $C_\lambda(\cU)$ and $C_\lambda(\cV)$ are finite.
+
+\item \emph{Reduction to the $\cU$-saturation of $X$.} Let $W = [X]_{\cU} \subseteq Z$ be the $\cU$-saturation of $X$, and set $D = Z \setminus W$. Define
+\[
+\cV' = (\cU|_D) \sqcup (\cS|_W), \qquad \cT = \cV' \vee \cV.
+\]
+Because $\cV' \subseteq \cU$ and $\cV' \cap \cV = \cS$, the same reduced-word check yields $\cT = \cV' *_{\cS} \cV$. Moreover, $C_\lambda(\cV') \le C_\lambda(\cU) + C_\lambda(\cS) < \infty$, so both $\cV'$ and $\cV$ have finite cost. Also $W$ is a complete section for $\cT$: for any $z \in Z$, since every $\cQ$-class meets $X \subseteq W$, pick a shortest alternating $\cU, \cV$-chain from $z$ to $W$; all vertices prior to entering $W$ lie in $D$, so every $\cU$-step along this chain lies in $\cU|_D \subseteq \cV'$ and every $\cV$-step lies in $\cV$.
+\end{enumerate}
+
+Now apply Gaboriau \cite[Th\'eor\`eme~IV.15]{Gab00} (rescaled to the finite measure $\lambda$, where all factors have finite cost) to both $\cQ = \cU *_{\cS} \cV$ and $\cT = \cV' *_{\cS} \cV$:
+\begin{align*}
+C_\lambda(\cQ) - C_\lambda(\cT) &= C_\lambda(\cU) - C_\lambda(\cV') \\
+&= \bigl(C_\lambda(\cU|_D) + C_\lambda(\cU|_W)\bigr) - \bigl(C_\lambda(\cU|_D) + C_\lambda(\cS|_W)\bigr) \\
+&= C_\lambda(\cU|_W) - C_\lambda(\cS|_W).
+\end{align*}
+Next apply \cite[Proposition~II.6]{Gab00} to the complete section $W$ of $\cT$:
+\[
+C_\lambda(\cT) = \lambda(D) + C_\lambda(\cT|_W).
+\]
+Because $\cS|_W \subseteq \cT|_W$ and $\cS|_W$ is hyperfinite, \cite[Proposition~III.3]{Gab00} gives
+\[
+C_\lambda(\cT|_W) \ge d_\lambda(\cT|_W) \ge d_\lambda(\cS|_W) = C_\lambda(\cS|_W),
+\]
+where $d_\lambda(\cE) = \lambda(W) - \sum_{k=1}^{\infty} \frac{1}{k} \lambda(\{w \in W : |[w]_{\cE}| = k\})$ is monotone increasing under inclusion of relations (this uses monotonicity of $d_\lambda$ and hyperfiniteness of $\cS|_W$, never monotonicity of general cost). Combining the three displays yields
+\[
+C_\lambda(\cQ) = C_\lambda(\cT) + C_\lambda(\cU|_W) - C_\lambda(\cS|_W) \ge \lambda(D) + C_\lambda(\cU|_W).
+\]
+Finally, $X \subseteq W$ is a complete section for $\cU|_W$ by definition of $W$, and $\cU|_X = \cQ|_X \cap \cR_A = \cR_A$ because $\Phi$ generates a relation on $X$ containing $\cR_A$. Applying \cite[Proposition~II.6]{Gab00} to $X \subseteq W$ gives
+\[
+C_\lambda(\cU|_W) = \lambda(W \setminus X) + C_\mu(\cR_A).
+\]
+Hence
+\[
+c_0 + \lambda(Z) - 1 \ge C_\lambda(\cQ) \ge \lambda(D) + \lambda(W \setminus X) + C_\mu(\cR_A) = (\lambda(Z) - 1) + C_\mu(\cR_A).
+\]
+Subtracting $\lambda(Z) - 1$ gives $\Cost(\Gamma, X) + \varepsilon > c_0 \ge \Cost(A, X)$. Letting $\varepsilon \downarrow 0$ yields $\Cost(\Gamma, X) \ge \Cost(A, X)$.
+\end{proof}
+
+\begin{corollary}[Exact cost formula for finite and countable cyclic amalgams]\label{cor:amalgam-cost}
+Let $\{H_i\}_{i \in I}$ be a finite or countable family of finitely generated groups amalgamated along a common infinite cyclic subgroup $C = \langle y \rangle$, and set $\Gamma = *_{C, \, i \in I} H_i$. For every essentially free p.m.p.\ action of $\Gamma$ on a standard probability space $(X, \mu)$,
+\[
+\Cost(\Gamma, X) = 1 + \sum_{i \in I} \bigl(\Cost(H_i, X) - 1\bigr) \in [1, \infty].
+\]
+\end{corollary}
+
+\begin{proof}
+Take $I = \{1, \dots, m\}$ or $I = \NN_{>0}$. For each finite prefix $\Gamma_m = H_1 *_C \cdots *_C H_m$, each $H_i$ is finitely generated (hence has finite cost) and $C \cong \ZZ$ generates an aperiodic hyperfinite relation of cost $1$ \cite[Proposition~III.3]{Gab00}. Inducting via \cite[Th\'eor\`eme~IV.15]{Gab00} gives $\Cost(\Gamma_m, X) = 1 + \sum_{i=1}^m (\Cost(H_i, X) - 1)$, proving the finite case. When $I = \NN_{>0}$, each finite prefix splits $\Gamma = \Gamma_m *_C (*_{C, \, i > m} H_i)$ with $\Gamma_m$ finitely generated and $C$ amenable. Applying Lemma~\ref{lem:finite-deployment} gives $\Cost(\Gamma, X) \ge \Cost(\Gamma_m, X)$ for every $m \ge 1$, so taking the supremum over $m$ yields $\Cost(\Gamma, X) \ge 1 + \sum_{i=1}^\infty (\Cost(H_i, X) - 1)$.
+
+For the reverse inequality, assume the right-hand side is finite and fix $\varepsilon > 0$. Let $\Phi_C$ be the single translation by the generator $y$ of $C$, which is a treeing of the hyperfinite subrelation $\cR_C$ of cost $1$. For each $i \ge 1$, by \cite[Lemme~III.5]{Gab00}, complete $\Phi_C$ to a graphing $\Phi_i = \Phi_C \sqcup \Psi_i$ generating $\cR_{H_i}$ with $C_\mu(\Phi_i) < \Cost(H_i, X) + \varepsilon 2^{-i}$, so $C_\mu(\Psi_i) < \Cost(H_i, X) - 1 + \varepsilon 2^{-i}$. The union $\Phi = \Phi_C \sqcup \bigsqcup_{i=1}^\infty \Psi_i$ generates $\cR_\Gamma$ and has cost
+\[
+C_\mu(\Phi) = 1 + \sum_{i=1}^\infty C_\mu(\Psi_i) < 1 + \sum_{i=1}^\infty \bigl(\Cost(H_i, X) - 1\bigr) + \varepsilon.
+\]
+Letting $\varepsilon \downarrow 0$ completes the proof.
+\end{proof}
+
+\subsection{Continuous Spectral-Gap Cost Spectra \texorpdfstring{$[1, c_m]$}{[1, c\_m]} and \texorpdfstring{$[1, \infty]$}{[1, infinity]}}\label{subsec:continuous-spectra}
+
+We now prove Theorem~\ref{thm:A}(1)--(2) and Theorem~\ref{thm:C}(1). Let $Y = [0, 1] \times \widehat{\ZZ}$ with product probability measure $\nu = \lambda_{[0, 1]} \otimes m_{\widehat{\ZZ}}$, where $\widehat{\ZZ} = \varprojlim_q \ZZ/q\ZZ$ carries its normalized Haar measure. Fix a Borel probability isomorphism $\Theta : (Y, \nu) \xrightarrow{\sim} ([0, 1]^F, \lambda^{\otimes F})$, and let $F = \langle s_{1, 1}, s_{1, 2} \rangle \cong F_2$ act on $Y$ by transporting its standard nonatomic left Bernoulli shift via $\Theta$.
+
+\begin{theorem}[Continuous spectral-gap cost spectra on $G^{(m)}$ and $G_\infty$]\label{thm:continuous-spectra}
+Let $c \ge 1 + \eta > 1$ denote the Bernoulli cost $\Cost(\Bernoulli(G))$ from Proposition~\ref{prop:bernoulli-gap}.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+\item For every integer $m \ge 1$, the exact cost spectrum of essentially free p.m.p.\ actions of $G^{(m)}$ is the closed interval $[1, c_m]$, where $c_m = 1 + m(c - 1)$. There exists a family $\{\alpha_t\}_{t \in [0, 1]}$ of free p.m.p.\ actions of $G^{(m)}$ on a fixed standard probability space $(\Omega_m, \mu_m)$, continuous in the coordinatewise uniform metric $d_u(\alpha, \beta) = \sum_k 2^{-k} \mu_m(\{x : \alpha(g_k)x \neq \beta(g_k)x\})$, such that $\Cost(G^{(m)}, \alpha_t) = 1 + t(c_m - 1)$ for all $t \in [0, 1]$ and all $\alpha_t$ restrict to the same Bernoulli action of $F = \langle s_{1, 1}, s_{1, 2} \rangle$ (uniform spectral gap and strong ergodicity).
+\item Choosing $m > (L - 1)/\eta$ yields $c_m > L$ for any prescribed $L > 1$.
+\item On $G_\infty = \bigcup_{m=1}^\infty G^{(m)}$, there exists a path $\{\beta_t\}_{t \in [0, 1]}$ of free p.m.p.\ actions on $(\Omega_\infty, \mu_\infty)$, continuous in the coordinatewise uniform metric and restricting to the same Bernoulli action of $F$, such that
+\[
+\Cost(G_\infty, \beta_t) = 1 + (c - 1) \frac{t}{1 - t} \quad (0 \le t < 1), \qquad \Cost(G_\infty, \beta_1) = \infty,
+\]
+realizing the entire extended interval $[1, \infty]$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Let $\Gamma$ denote either $G^{(m)}$ ($I = \{1, \dots, m\}$) or $G_\infty$ ($I = \NN_{>0}$), and set $(\Omega, \mu) = ([0, 1]^\Gamma \times Y, \lambda^{\otimes \Gamma} \otimes \nu)$. For any sequence of thresholds $\mathbf{p} = (p_i)_{i \in I} \in [0, 1]^I$, define an auxiliary p.m.p.\ left action $\tau_{\mathbf{p}}$ of $\Gamma$ on $(Y, \nu)$ by:
+\begin{itemize}[leftmargin=2em]
+\item for each $i \in I$ and $g \in \Delta_i$,
+\[
+\tau_{\mathbf{p}}(g)(u, \zeta) = \begin{cases} (u, \zeta) & \text{if } u \le p_i, \\ (u, \zeta + \chi(g)) & \text{if } u > p_i; \end{cases}
+\]
+\item for every $i \in I$ and $1 \le j \le 4$, $\tau_{\mathbf{p}}(y_{i, j}) = \id_Y$;
+\item on $F = \langle s_{1, 1}, s_{1, 2} \rangle$, $\tau_{\mathbf{p}}|_F$ is the fixed Bernoulli action via $\Theta$ (independent of $\mathbf{p}$), and for $i \ge 2$, $\tau_{\mathbf{p}}(s_{i, 1}) = \tau_{\mathbf{p}}(s_{i, 2}) = \id_Y$.
+\end{itemize}
+
+On each copy $G_i$, the first-layer HNN relations $y_{i, j} u_{i, j} y_{i, j}^{-1} = v_{i, j}$ hold because $\chi(u_{i, j}) = \chi(v_{i, j}) = 1$ (so $\tau_{\mathbf{p}}(u_{i, j}) = \tau_{\mathbf{p}}(v_{i, j})$) and $\tau_{\mathbf{p}}(y_{i, j}) = \id_Y$. The second-layer HNN relations $s_{i, 1} y_{i, 1} s_{i, 1}^{-1} = y_{i, 2}$ and $s_{i, 2} y_{i, 3} s_{i, 2}^{-1} = y_{i, 4}$ hold identically because all $y_{i, j}$ act trivially, and all copies agree on $\langle y_1 \rangle$. Hence $\tau_{\mathbf{p}}$ is a well-defined homomorphism $\Gamma \to \Aut(Y, \nu)$.
+
+Define $\sigma_{\mathbf{p}}$ on $(\Omega, \mu)$ as the diagonal product of the standard left Bernoulli shift of $\Gamma$ on $[0, 1]^\Gamma$ and $\tau_{\mathbf{p}}$ on $Y$. Essential freeness follows from the first factor. On $F = \langle s_{1, 1}, s_{1, 2} \rangle$, $\sigma_{\mathbf{p}}|_F$ is the diagonal product of two Bernoulli shifts of $F_2$ independent of $\mathbf{p}$, hence a single fixed Bernoulli shift of $F_2$. As verified directly in Section~\ref{subsec:block-control}, its Koopman representation on $L^2_0(\Omega, \mu)$ is a direct sum of regular representations $\lambda_{F_2}$, whose symmetric generator average has operator norm at most $\sqrt{3}/2 < 1$ uniformly in $\mathbf{p}$, giving a common spectral gap and strong ergodicity.
+
+We compute $\Cost(G_i, \sigma_{\mathbf{p}})$ for each $i \in I$. Applying \cite[Corollaire~IV.25]{Gab00} across the two cyclic HNN layers of $G_i$ (as in Proposition~\ref{prop:bernoulli-gap}) yields $\Cost(G_i, \sigma_{\mathbf{p}}) = \Cost(\Delta_i, \sigma_{\mathbf{p}})$. Partition $\Omega = \Omega_i^{(0)} \sqcup \Omega_i^{(1)}$ into the $\Delta_i$-invariant Borel sets $\Omega_i^{(0)} = [0, 1]^\Gamma \times [0, p_i] \times \widehat{\ZZ}$ and $\Omega_i^{(1)} = [0, 1]^\Gamma \times (p_i, 1] \times \widehat{\ZZ}$ of measures $p_i$ and $1 - p_i$.
+\begin{itemize}[leftmargin=2em]
+\item On $\Omega_i^{(0)}$ ($p_i > 0$, normalized measure $\mu_0 = \mu|_{\Omega_i^{(0)}} / p_i$), $\Delta_i$ acts trivially on $Z_0 = [0, p_i] \times \widehat{\ZZ}$ (equipped with the normalized probability measure $\nu_0 = \nu|_{Z_0} / p_i$) and by a Bernoulli shift of $\Delta_i$ on $[0, 1]^\Gamma$. By Ab\'ert--Weiss \cite[Corollary~2]{AW13}, every free p.m.p.\ action of finitely generated $\Delta_i$ has cost at most $c = \Cost(\Bernoulli(\Delta_i))$. Conversely, for any graphing $\Phi$ of $\cR_{\Delta_i}|_{\Omega_i^{(0)}}$ decomposed by group displacements, its fiber restriction $\Phi_z$ at almost every $z \in Z_0$ generates the Bernoulli shift of $\Delta_i$ on $[0, 1]^\Gamma \times \{z\}$ (by countability of $\Delta_i$ and Fubini's theorem), so $C_{\mu_0}(\Phi) = \int_{Z_0} C(\Phi_z)\,d\nu_0(z) \ge c$. Thus $\Cost(\Delta_i, \Omega_i^{(0)}, \mu_0) = c$.
+\item On $\Omega_i^{(1)}$ ($p_i < 1$, normalized measure $\mu_1 = \mu|_{\Omega_i^{(1)}} / (1 - p_i)$), $\Delta_i$ acts on $\widehat{\ZZ}$ by $\zeta \mapsto \zeta + \chi(g)$. Pick a height-one element $t_i \in \Delta_i$ and free generators $\{x_1, \dots, x_b\}$ of $\ker(\chi|_{\Delta_i}) \cong F_b$. For any integer $q \ge 1$, let $S_q = \{(x, u, \zeta) \in \Omega_i^{(1)} : \zeta \equiv 0 \pmod q\}$ ($\mu_1(S_q) = 1/q$), and form the graphing $\Phi_q$ consisting of $t_i$ on all of $\Omega_i^{(1)}$ together with $x_1, \dots, x_b$ restricted to $S_q$. Given any $\omega = (x, u, \zeta) \in \Omega_i^{(1)}$ and $x_j$, pick $r \in \{0, \dots, q-1\}$ with $\zeta - r \equiv 0 \pmod q$; then $t_i^{-r} \omega \in S_q$, and since $\ker(\chi|_{\Delta_i})$ is normal in $\Delta_i$, the conjugate $t_i^{-r} x_j t_i^r$ is a finite word in $\{x_1^{\pm 1}, \dots, x_b^{\pm 1}\}$. Executing $t_i^{-r}$, that word inside $S_q$, and $t_i^r$ connects $\omega$ to $x_j \omega$. Thus $\Phi_q$ generates $\cR_{\Delta_i}|_{\Omega_i^{(1)}}$ with normalized cost $1 + b/q$. Letting $q \to \infty$ and applying \cite[Proposition~III.3]{Gab00} yields $\Cost(\Delta_i, \Omega_i^{(1)}, \mu_1) = 1$.
+\end{itemize}
+
+Combining both invariant pieces (omitting the null piece when $p_i \in \{0, 1\}$) gives $\Cost(G_i, \sigma_{\mathbf{p}}) = 1 + p_i(c - 1)$, and Corollary~\ref{cor:amalgam-cost} yields
+\[
+\Cost(\Gamma, \sigma_{\mathbf{p}}) = 1 + (c - 1) \sum_{i \in I} p_i.
+\]
+For part~(1), take $\Gamma = G^{(m)}$ and $\alpha_t = \sigma_{(t, \dots, t)}$ ($t \in [0, 1]$), obtaining $\Cost(G^{(m)}, \alpha_t) = 1 + m t (c - 1) = 1 + t(c_m - 1)$. Since $G^{(m)}$ is finitely generated, \cite[Proposition~III.3]{Gab00} and \cite[Corollary~2]{AW13} imply that every free p.m.p.\ action of $G^{(m)}$ has cost in $[1, \Cost(\Bernoulli(G^{(m)}))] = [1, c_m]$, establishing the exact cost spectrum $[1, c_m]$. For part~(3), take $\Gamma = G_\infty$ and $\beta_t = \sigma_{(t, t^2, t^3, \dots)}$ ($t \in [0, 1]$), giving $\Cost(G_\infty, \beta_t) = 1 + (c - 1) t/(1 - t)$ for $t < 1$ and $\Cost(G_\infty, \beta_1) = \infty$.
+
+Finally, for any fixed generator $g \in \Delta_i$, the actions $\sigma_{\mathbf{p}}(g)$ and $\sigma_{\mathbf{p}'}(g)$ agree outside $[0, 1]^\Gamma \times I(p_i, p_i') \times \widehat{\ZZ}$ (where $I(p_i, p_i')$ is the interval between $p_i$ and $p_i'$), so $\mu(\{\omega : \sigma_{\mathbf{p}}(g)\omega \neq \sigma_{\mathbf{p}'}(g)\omega\}) \le |p_i - p_i'|$; for all $y_{i, j}$ and $s_{i, k}$ the discrepancy is $0$. Any fixed element $\gamma \in \Gamma$ is a finite word of length $L$ in generators of finitely many blocks $G_{i_1}, \dots, G_{i_L}$, so measure preservation and a union bound give
+\[
+\mu(\{\omega : \sigma_{\mathbf{p}}(\gamma)\omega \neq \sigma_{\mathbf{p}'}(\gamma)\omega\}) \le \sum_{\ell=1}^L |p_{i_\ell} - p'_{i_\ell}|.
+\]
+For both $p_i(t) = t$ and $p_i(t) = t^i$, this right-hand side vanishes as $t' \to t$, proving continuity in the coordinatewise uniform topology.
+\end{proof}
+
+\section{Mixing of All Orders, the Extended Mixing Spectrum, and a Polish Mixing Topology}\label{sec:mixing}
+
+We now establish Theorem~\ref{thm:A}(3) and Theorem~\ref{thm:C}(2), and build the finer Polish topology $\tau_{\mix}$ needed for Theorem~\ref{thm:D}(2). Throughout this section, $G$ denotes the two-layer HNN extension of Section~\ref{subsec:hnn-layers}, $\Delta$ denotes the base amalgam before the HNN extensions, and $c = \Cost(\Bernoulli(G)) = \Cost(\Bernoulli(\Delta)) > 1$.
+
+An action of a countable infinite group $H$ on a standard probability space $(X, \mu)$ is \emph{mixing of all orders} if for every $k \ge 2$, all measurable sets $E_1, \dots, E_k \subseteq X$, and every sequence of tuples $(g_{1, l}, \dots, g_{k, l}) \in H^k$ such that $g_{i, l}^{-1} g_{j, l}$ leaves every finite subset of $H$ as $l \to \infty$ for all $i \neq j$,
+\[
+\mu\!\left(\bigcap_{i=1}^k g_{i, l} E_i\right) \longrightarrow \prod_{i=1}^k \mu(E_i).
+\]
+For every tuple, replacing $E_i$ by $E'_i$ changes the intersection measure by at most $\sum_{i=1}^k \mu(E_i \mathbin{\triangle} E'_i)$, so it suffices to check a generating Boolean algebra dense in measure. In particular, Bernoulli shifts are mixing of all orders by disjointness of translated finite coordinate supports, and countable independent products of actions mixing of all orders remain mixing of all orders (checking finite measurable rectangles first).
+
+\subsection{A Mixing Action with Almost Equivariant Height Labels}\label{subsec:gaussian-mixing}
+
+Let $\chi : \Delta \to \ZZ$ be the height epimorphism of Proposition~\ref{prop:delta}, pick $t \in \Delta$ with $\chi(t) = 1$, and fix free generators $x_1, \dots, x_b$ of $\ker(\chi|_\Delta) \cong F_b$. We construct a standard nonatomic probability space $(Z, \mu_Z)$ with a $\Delta$-action mixing of all orders such that
+\[
+\Cost(\Delta, X) = 1 \quad \text{for every essentially free p.m.p.\ $\Delta$-action on $X$ admitting $Z$ as a factor.}
+\]
+
+By Hagen--Wise \cite[Theorem~A]{HW15}, the hyperbolic free-by-cyclic group $\Delta$ acts freely and cocompactly on a $\CAT$ cube complex. Fix a base vertex $o$. By Niblo--Reeves \cite[Section~3, pp.~5--6]{NR97}, the combinatorial edge-path distance $D$ between vertices in the $1$-skeleton equals the number of separating hyperplanes, because each edge crosses one hyperplane and a shortest edge path crosses each hyperplane at most once. The action is by cubical automorphisms; cocompactness gives finitely many edge orbits (since distinct edge midpoints are uniformly separated in a unit cube complex), and trivial vertex stabilizers therefore give finite valence. Consequently, $\ell(g) := D(o, g o)$ has finite sublevel sets (properness).
+
+For each hyperplane $W$, choose the half-space $U_W$ not containing $o$. The indicator vector $v(g) = (\one_{U_W}(g o))_W$ has finite support and satisfies
+\[
+\ell(g^{-1} h) = \|v(g) - v(h)\|_2^2 \qquad (g, h \in \Delta).
+\]
+For all real coefficients $\lambda_i$ with $\sum_i \lambda_i = 0$, one obtains $\sum_{i, j} \lambda_i \lambda_j \ell(g_i^{-1} g_j) = -2 \bigl\|\sum_i \lambda_i v(g_i)\bigr\|_2^2 \le 0$. For integers $q \ge 2$ and $n \ge 1$, set
+\[
+K_{q, n}(g, h) = \exp\!\bigl(-\ell(g^{-1} h)/n\bigr) \, \one_{\{\chi(g) \equiv \chi(h) \pmod q\}}.
+\]
+This kernel is positive semidefinite: factoring out the positive scalar $\exp(-\|v(g)\|_2^2/n)$ in row $g$ and $\exp(-\|v(h)\|_2^2/n)$ in column $h$ leaves $\exp(2 \langle v(g), v(h) \rangle / n)$, whose power series is a nonnegative combination of Gram kernels of Hilbert tensor powers (including the constant term); multiplying by the residue indicator tensors with the standard basis vector indexed by $\chi(g) \bmod q$; and positive semidefiniteness passes to pointwise limits on finite sets.
+
+For each pair $(q, n)$, realize a centered real Gaussian field $(Z_{q, n}(g))_{g \in \Delta}$ with covariance $K_{q, n}$ independently across pairs $(q, n)$ (for example, realizing each Gram family in a separable real Hilbert space and pairing its vectors with an i.i.d.\ standard normal sequence in an orthonormal basis, where the defining series converge in $L^2$ and yield the claimed Gaussian laws by convergence of characteristic functions). Let $(Z, \mu_Z)$ be the resulting joint probability space on the countable product of real coordinate spaces; it is nonatomic because a single coordinate has continuous law. The left shift action
+\[
+(a z)_{q, n}(g) = z_{q, n}(a^{-1} g)
+\]
+preserves $\mu_Z$ by left-invariance of $K_{q, n}$. For any fixed finite sets of coordinates, covariances between distinct translated sets tend to zero under pairwise divergence: for matching $(q, n)$ this follows from properness of $\ell$ applied to $g^{-1} g_{i, l}^{-1} g_{j, l} h$ for fixed $g, h$, and for different pairs from independence. Hence the joint Gaussian characteristic function converges to the product of the marginal characteristic functions. Rectangles with interval sides are continuity sets because every scalar coordinate has continuous distribution (even when a joint covariance matrix is singular). This proves mixing of all orders on cylinders and therefore on $(Z, \mu_Z)$.
+
+For fixed $q \ge 2$, define a Borel label $L_n(z) \in \{0, \dots, q-1\}$ to be the residue $r$ maximizing $z_{q, n}(t^r)$, breaking ties by the least maximizer. Because $\chi(t^r) = r$ are pairwise distinct modulo $q$, the $q$ coordinates $Z_{q, n}(t^r)$ ($0 \le r < q$) are independent standard normals; hence the tie set is null and every label has probability $1/q$. For any $a \in \Delta$ and any $r \in \{0, \dots, q-1\}$, letting $s \in \{0, \dots, q-1\}$ satisfy $s \equiv r - \chi(a) \pmod q$, we have $\chi(a^{-1} t^r) \equiv \chi(t^s) \pmod q$, so the mean-square distance between $Z_{q, n}(a^{-1} t^r)$ and $Z_{q, n}(t^s)$ is
+\[
+\EE\bigl[(Z_{q, n}(a^{-1} t^r) - Z_{q, n}(t^s))^2\bigr] = 2\Bigl(1 - \exp\bigl(-\ell(t^{-r} a t^s)/n\bigr)\Bigr) \longrightarrow 0 \qquad (n \to \infty).
+\]
+Thus the maximum over $0 \le r < q$ of $|(a z)_{q, n}(t^r) - z_{q, n}(t^s)|$ tends to zero in probability. For any $\delta > 0$, failure of the maximizer of $(a z)_{q, n}(t^r)$ to equal $L_n(z) + \chi(a) \pmod q$ requires either a coordinate discrepancy at least $\delta$ or a gap at most $2\delta$ between the two largest entries of $(z_{q, n}(t^0), \dots, z_{q, n}(t^{q-1}))$. The distribution of that gap is independent of $n$ and has no atom at zero. Sending $n \to \infty$ and then $\delta \downarrow 0$ yields
+\begin{equation}\label{eq:almost-equivariant}
+\mu_Z\bigl(\{z \in Z : L_n(a z) \neq L_n(z) + \chi(a) \pmod q\}\bigr) \longrightarrow 0 \qquad (n \to \infty)
+\end{equation}
+for every fixed $a \in \Delta$, and hence simultaneously over any finite subset of $\Delta$. Crucially, no nontrivial finite equivariant factor is present (Figure~\ref{fig:spectra-and-wall}).
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[>=Stealth, font=\small]
+\definecolor{priorGray}{RGB}{120,126,136}
+\definecolor{oaiAmber}{RGB}{196,118,20}
+\definecolor{newGreen}{RGB}{24,132,76}
+\definecolor{mixBlue}{RGB}{22,74,150}
+
+\begin{scope}[yshift=4.95cm]
+  \node[font=\bfseries\small, anchor=west] at (0, 4.45) {(a) Realized Cost Spectra on $[1, \infty]$ Across Groups (Theorems~\ref{thm:A} and~\ref{thm:C})};
+
+  \draw[->, thick] (4.0, 0.25) -- (12.4, 0.25);
+  \foreach \x/\lab in {4.3/{$1$}, 5.8/{$1+\eta$}, 8.9/{$c_m > L$}, 12.0/{$\infty$}} {
+    \draw (\x, 0.25) -- (\x, 0.12);
+    \node[below, font=\footnotesize] at (\x, 0.12) {\lab};
+  }
+  \node[below, font=\footnotesize] at (8.2, -0.35) {$\Cost(\Gamma, X)$};
+
+  \node[anchor=east, font=\footnotesize, align=right] at (3.85, 3.75) {Fixed-price groups\\{\scriptsize(e.g., $\ZZ^2$, $F_r$)}};
+  \draw[gray!35, line width=0.8pt] (4.3, 3.75) -- (12.0, 3.75);
+  \fill[priorGray] (4.3, 3.75) circle (3.2pt);
+  \node[right, font=\scriptsize, text=priorGray!85!black, fill=white, inner sep=1.5pt] at (4.55, 3.75) {single point $\{1\}$ (or $\{r\}$)};
+
+  \node[anchor=east, font=\footnotesize, align=right] at (3.85, 2.80) {OpenAI \cite{OAI26}\\{\scriptsize non-hyperbolic $\Gamma_{\OAI}$}};
+  \draw[gray!35, line width=0.8pt] (4.3, 2.80) -- (12.0, 2.80);
+  \fill[oaiAmber] (4.3, 2.80) circle (3.2pt);
+  \fill[oaiAmber] (5.8, 2.80) circle (3.2pt);
+  \draw[oaiAmber, densely dotted, thick] (4.3, 2.80) -- (5.8, 2.80);
+  \node[right, font=\scriptsize, text=oaiAmber!90!black, fill=white, inner sep=1.5pt] at (6.05, 2.80) {two costs: $1$ (non-mixing) and $\ge 1+\eta$};
+
+  \node[anchor=east, font=\footnotesize\bfseries, align=right, text=newGreen!80!black] at (3.85, 1.80) {Hyperbolic $G^{(m)}$\\{\scriptsize (Theorem~\ref{thm:A}, $\beta_p^{(2)}=0$)}};
+  \draw[gray!35, line width=0.8pt] (4.3, 1.80) -- (12.0, 1.80);
+  \draw[newGreen, line width=3.4pt] (4.3, 1.80) -- (8.9, 1.80);
+  \node[diamond, fill=mixBlue, inner sep=2.2pt] at (4.3, 1.80) {};
+  \node[diamond, fill=mixBlue, inner sep=2.2pt] at (8.9, 1.80) {};
+  \node[anchor=south west, font=\scriptsize, text=newGreen!80!black] at (4.30, 1.94) {full $[1, c_m]$, spectral gap ($\blacklozenge$ = all-orders mixing)};
+
+  \node[anchor=east, font=\footnotesize\bfseries, align=right, text=mixBlue] at (3.85, 0.78) {$G_\infty$ \& $\Gamma_{\mix}$\\{\scriptsize (Theorem~\ref{thm:C}, $\beta_p^{(2)}=0$)}};
+  \draw[mixBlue, line width=3.4pt] (4.3, 0.78) -- (12.0, 0.78);
+  \node[diamond, fill=mixBlue, inner sep=2.2pt] at (4.3, 0.78) {};
+  \node[diamond, fill=mixBlue, inner sep=2.2pt] at (12.0, 0.78) {};
+  \node[anchor=south west, font=\scriptsize\bfseries, text=mixBlue] at (4.30, 0.92) {full $[1, \infty]$: continuous ($G_\infty$); all-orders mixing ($\Gamma_{\mix}$)};
+\end{scope}
+
+\begin{scope}[yshift=0cm]
+  \node[font=\bfseries\small, anchor=west] at (0, 3.65) {(b) Hagen--Wise Wall-Metric Gaussian Kernel $K_{q,n}(g,h) = e^{-\ell(g^{-1}h)/n}$};
+
+  \draw[->, thick] (1.2, 0.45) -- (12.4, 0.45);
+  \draw[->, thick] (1.2, 0.45) -- (1.2, 3.25);
+  \node[below, font=\footnotesize] at (6.8, -0.05) {$\CAT$ hyperplane distance $\ell(g^{-1}h)$ (matching height residue $\chi(g) \equiv \chi(h) \pmod q$)};
+  \node[rotate=90, above, font=\footnotesize] at (0.55, 1.85) {Covariance $K_{q,n}$};
+
+  \foreach \y/\lab in {0.45/0, 1.70/0.5, 2.95/1.0} {
+    \draw (1.2, \y) -- (1.08, \y);
+    \node[left, font=\footnotesize] at (1.08, \y) {\lab};
+  }
+  \foreach \x/\lab in {1.2/0, 3.3/2, 5.4/4, 7.5/6, 9.6/8, 11.7/10} {
+    \draw (\x, 0.45) -- (\x, 0.33);
+    \node[below, font=\footnotesize] at (\x, 0.33) {\lab};
+  }
+
+  \draw[priorGray, line width=1.2pt, densely dotted, domain=0:10, samples=60]
+    plot ({1.2 + 1.05*\x}, {0.45 + 2.5*exp(-\x/1.0)});
+  \draw[newGreen, line width=1.6pt, dashed, domain=0:10, samples=60]
+    plot ({1.2 + 1.05*\x}, {0.45 + 2.5*exp(-\x/4.0)});
+  \draw[mixBlue, line width=1.9pt, domain=0:10, samples=60]
+    plot ({1.2 + 1.05*\x}, {0.45 + 2.5*exp(-\x/25.0)});
+
+  \node[font=\scriptsize, text=priorGray!90!black, fill=white, inner sep=1.2pt] at (2.85, 0.88) {$n = 1$};
+  \node[font=\scriptsize\bfseries, text=newGreen!80!black, fill=white, inner sep=1.2pt] at (4.30, 1.82) {$n = 4$};
+  \node[font=\scriptsize\bfseries, text=mixBlue, fill=white, inner sep=1.2pt] at (8.70, 2.74) {$n = 25$ (almost equivariant at fixed $\ell$)};
+
+  \node[fill=white, draw=mixBlue!60, rounded corners=2pt, inner sep=1.8pt, font=\fontsize{6.2pt}{7.6pt}\selectfont, align=left] at (9.35, 1.64)
+    {Fixed $n$: $K_{q,n} \to 0$ as $\ell \to \infty$ $\Rightarrow$ all-orders mixing\\
+     Fixed $a \in \Delta$: $K_{q,n} \to 1$ as $n \to \infty$ $\Rightarrow$ $\Cost(\Delta, X) = 1$};
+\end{scope}
+\end{tikzpicture}
+\caption{Cost spectra and the wall-metric Gaussian mechanism. \textbf{(a)}~Comparison of realized cost spectra across fixed-price groups, $\Gamma_{\OAI}$ \cite{OAI26}, the hyperbolic virtually special groups $G^{(m)}$ (Theorem~\ref{thm:A}), and the countable amalgams $G_\infty$ and $\Gamma_{\mix}$ (Theorem~\ref{thm:C}); diamonds ($\blacklozenge$) mark all-orders mixing realizations. \textbf{(b)}~Covariance decay $K_{q,n}(g,h) = e^{-\ell(g^{-1}h)/n}$ along matching height residues for integer scales $n \in \{1, 4, 25\}$: properness of the Hagen--Wise hyperplane distance $\ell$ drives correlations to $0$ at infinity (yielding all-orders mixing with no finite equivariant factor), while letting $n \to \infty$ drives local label discrepancies to $0$ (forcing $\Cost(\Delta, X) = 1$).}
+\label{fig:spectra-and-wall}
+\end{figure}
+
+Pull $L_n$ back to an essentially free p.m.p.\ $\Delta$-space $X$ factoring onto $Z$. Form a partial graphing taking $t$ on all of $X$ and each free generator $x_j$ ($1 \le j \le b$) on the set $\{L_n = 0\}$. For each $r \in \{0, \dots, q-1\}$ and $1 \le j \le b$, fix a word in $\{x_1^{\pm 1}, \dots, x_b^{\pm 1}\}$ representing $t^{-r} x_j t^r \in \ker(\chi|_\Delta)$. From a point of label $r$, applying $t^{-r}$, then the letters of that word in action order, then $t^r$ reaches $x_j$ of the original point. Every intermediate prefix up to any vertex of the middle word (including both its initial and terminal vertices) has height $-r$, and there are only finitely many such prefixes over all $(r, j)$ at fixed $q$. Outside the union $E_{q, n}$ of their exceptional sets from \eqref{eq:almost-equivariant} (which has measure $o_n(1)$ as $n \to \infty$), every vertex traversed along the middle word has label $0$ (ensuring membership in the domain at the terminal vertex as well when a step applies an inverse $x_\ell^{-1}$). Adjoining each $x_j$ on $E_{q, n}$ yields a generating graphing of $\cR_\Delta$ of cost at most $1 + b/q + b\,\mu(E_{q, n})$. Letting $n \to \infty$ for fixed $q$, then $q \to \infty$, and invoking \cite[Proposition~III.3]{Gab00} gives $\Cost(\Delta, X) = 1$.
+
+\subsection{Coinduction on a Fixed Probability Space}\label{subsec:coinduction}
+
+For a subgroup $H \le \Gamma$ and a p.m.p.\ left action $\alpha$ of $H$ on a standard probability space $(Y, \nu)$, choose a transversal of representatives $\sigma(u) \in u$ for left cosets $u \in \Gamma / H$ with $\sigma(H) = 1$. On $Y^{\Gamma / H}$ with product measure define the coinduced left action
+\begin{equation}\label{eq:coinduction}
+(a z)_{a u} = \alpha\bigl(\sigma(a u)^{-1} a \sigma(u)\bigr) z_u \qquad (a \in \Gamma, \; u \in \Gamma / H).
+\end{equation}
+The cocycle values lie in $H$ and satisfy the chain rule by cancellation of intermediate representatives, giving a p.m.p.\ left action of $\Gamma$. Changing representatives to $\sigma'(u)$ conjugates \eqref{eq:coinduction} by the coordinatewise maps $\alpha(\sigma'(u)^{-1} \sigma(u))$. Because $\sigma(H) = 1$, projection onto coordinate $H$ is an $H$-equivariant factor map onto $\alpha$. If a subgroup $D \le \Gamma$ acts freely on $\Gamma / H$, choosing $\sigma$ equivariantly along each $D$-orbit (translating one chosen representative per orbit) renders the cocycle trivial on $D$, so the restriction to $D$ is a pure coordinate permutation---a Bernoulli shift of $D$ with base $Y$ per $D$-orbit. Furthermore, if $\alpha$ is a Bernoulli $H$-shift, then \eqref{eq:coinduction} is a Bernoulli $\Gamma$-shift via identifying the inner coordinate $h$ at coset $u$ with $\sigma(u) h \in \Gamma$.
+
+\begin{lemma}[Coinduction preserves all-orders mixing and weak continuity]\label{lem:coinduction}
+If $\alpha$ is mixing of all orders, then the coinduced $\Gamma$-action \eqref{eq:coinduction} is mixing of all orders. Moreover, for fixed representatives $\sigma$, coinduction is continuous in the weak topology of actions.
+\end{lemma}
+
+\begin{proof}
+Consider a translated intersection $\bigcap_{i=1}^k g_{i, l} E_i$ of fixed finite-coset cylinder rectangles $E_i$ under a sequence $(g_{1, l}, \dots, g_{k, l}) \in \Gamma^k$ with $g_{i, l}^{-1} g_{j, l}$ escaping every finite subset of $\Gamma$ for $i \neq j$. Label each single-coset constraint by its rectangle index $i$ and coset $u$. Passing to a subsequence, the partition describing which constraints land on the same translated coset $g_{i, l} u$ becomes constant. Any two constraints landing on the same coset come from distinct rectangles $i \neq j$ with $g_{i, l} u = g_{j, l} v$; their relative $H$-multiplier in \eqref{eq:coinduction} is $\sigma(u)^{-1} g_{i, l}^{-1} g_{j, l} \sigma(v) \in H$, which escapes every finite subset of $H$. Within each coincident coset class, the joint probability converges to the product of marginal probabilities by all-orders mixing of $\alpha$ on $Y$; distinct cosets are independent. Since every subsequence has a further subsequence with the same limit $\prod_{i=1}^k \mu(E_i)$, approximation by cylinders proves all-orders mixing. For weak continuity with fixed $\sigma$, each fixed $a \in \Gamma$ transports a fixed finite cylinder rectangle via a fixed finite list of elements of $H$, so weak convergence of $\alpha$ implies convergence in measure of transported rectangles and hence of all measurable sets.
+\end{proof}
+
+For each copy $\Delta_i$ of $\Delta$, fix a countable product of slots $Y_i = \prod_{j \ge 1} Y_{i, j}$, each a standard nonatomic probability space, equipped with fixed Borel identifications on each slot both with a nonatomic $\Delta_i$-Bernoulli shift space and with the Gaussian space $Z$ of Section~\ref{subsec:gaussian-mixing}. For a depth parameter $p_i \in \NN_{>0} \cup \{\infty\}$, define the $\Delta_i$-action on $Y_i$ to be the Bernoulli action on every slot except slot $p_i$ when $p_i < \infty$, where we install the entire Gaussian system $Z$. Each resulting $\Delta_i$-action is a product action on the fixed space $Y_i$, mixing of all orders, admitting $Z$ as a factor whenever $p_i < \infty$, and Bernoulli whenever $p_i = \infty$. Crucially, no group element alters a slot index $j$.
+
+\subsection{Simultaneous Block Control and Uniform Spectral Gap}\label{subsec:block-control}
+
+Let $I$ be a nonempty finite or countably infinite index set with a distinguished first element $1 \in I$. For each $i \in I$, set $B_i = G_i \times C_{m_i}$, where $G_i$ is a copy of $G$ and $C_{m_i}$ is a finite cyclic group of order $m_i \ge 1$. Form the amalgam
+\[
+\Gamma = *_{D, \, i \in I} B_i
+\]
+over the common infinite cyclic subgroup $D = \langle y_1 \rangle \le G_i \le B_i$ (the tree of groups with a central vertex $D$ joined by an edge of group $D$ to each $B_i$). Taking $m_i = 1$ for all $i$ recovers $G^{(m)}$ ($|I| = m$) and $G_\infty$ ($I = \NN_{>0}$).
+
+The homomorphisms $\psi_y$ of Proposition~\ref{prop:structure}(4) agree on $D$ and extend to $\Gamma$ by killing every finite factor $C_{m_i}$; this homomorphism $\psi_y : \Gamma \to \ZZ$ is injective on every conjugate of $D$ and kills every conjugate of every $\Delta_i$. Consequently, for all $i \neq k$ and all $a \in \Gamma$,
+\[
+B_k \cap a \Delta_i a^{-1} = \{1\}.
+\]
+Indeed, any element in $B_k \cap a \Delta_i a^{-1}$ fixes vertices belonging to two distinct blocks in the Bass--Serre tree of $\Gamma$, hence fixes the intervening edge of stabilizer conjugate to $D$, forcing it to lie in both $\ker \psi_y$ and a conjugate of $D$, so it is trivial. Likewise, the retraction $\rho_F$ of Proposition~\ref{prop:structure}(4) onto $F = \langle s_{1, 1}, s_{1, 2} \rangle \cong F_2$ extends to $\Gamma$ by killing $C_{m_1}$ and all blocks $B_i$ ($i \neq 1$), killing every conjugate of every $\Delta_i$. Hence $F$ acts freely on $\Gamma / \Delta_i$ for every $i \in I$.
+
+On a fixed standard nonatomic probability space, define $X_{\mathbf{p}}$ ($\mathbf{p} = (p_i)_{i \in I} \in (\NN_{>0} \cup \{\infty\})^I$) to be the independent product of a standard nonatomic left Bernoulli shift of $\Gamma$ and, for each $i \in I$, the coinduction to $\Gamma$ of the slot action of $\Delta_i$ on $Y_i$ at depth $p_i$. Then $X_{\mathbf{p}}$ is essentially free (by the Bernoulli factor) and mixing of all orders (by Lemma~\ref{lem:coinduction}). For each $i \in I$, the cosets $z \Delta_i$ ($z \in C_{m_i}$) lie in pairwise distinct $F$-orbits: if $f z \Delta_i = z' \Delta_i$ with $f \in F$ and $z, z' \in C_{m_i}$, applying $\rho_F$ gives $f = 1$, whence $z^{-1} z' \in C_{m_i} \cap \Delta_i = \{1\}$ and $z = z'$. We may therefore choose a single transversal $\sigma_i$ for $\Gamma / \Delta_i$ (independent of $\mathbf{p}$) such that $\sigma_i(z \Delta_i) = z$ for every $z \in C_{m_i}$ and $\sigma_i$ is $F$-equivariant on every $F$-orbit. The restriction of $X_{\mathbf{p}}$ to $F$ is then literally independent of $\mathbf{p}$ and is a standard nonatomic Bernoulli shift of $F \cong F_2$.
+
+To record the spectral gap explicitly, note that for any nontrivial Bernoulli shift of $F \cong F_2$, an orthonormal basis of $L^2_0$ constructed from products of a base orthonormal system containing $1$ is indexed by nonempty finite labeled subsets of $F$. Because $F$ is torsion-free, every nonempty finite subset has trivial left stabilizer, so the Koopman representation on $L^2_0$ is a direct sum of copies of the left regular representation $\lambda_F$. On the $4$-regular Cayley tree of $F$, let $A_F$ denote the symmetric adjacency operator $\sum_{s \in \{s_{1,1}^{\pm 1}, s_{1,2}^{\pm 1}\}} \lambda_F(s)$. Because $A_F$ is self-adjoint with nonnegative matrix entries, $|\langle A_F \psi, \psi \rangle| \le \langle A_F |\psi|, |\psi| \rangle$ for every $\psi \in \ell^2(F)$. Orienting every tree edge from parent to child away from $1$ and applying $2 |a b| \le 3^{-1/2} |a|^2 + 3^{1/2} |b|^2$ to vertex amplitudes $a, b$ at its endpoints yields (summing over edges, with root coefficient $4 / \sqrt{3} \le 2\sqrt{3}$ and non-root coefficient $3/\sqrt{3} + \sqrt{3} = 2\sqrt{3}$) $\langle A_F |\psi|, |\psi| \rangle \le 2\sqrt{3} \|\psi\|_2^2$ on finitely supported vectors and hence by density $\|A_F\| \le 2\sqrt{3}$; dividing by $4$ gives operator norm at most $\sqrt{3}/2 < 1$ for the symmetric generator average $\frac{1}{4} A_F$ on $L^2_0$. Because standard nonatomic Bernoulli bases are Borel isomorphic, a single fixed conjugacy identifies this $F$-restriction with the $F$-restriction of Theorem~\ref{thm:continuous-spectra}.
+
+\subsection{Exact Scaling by a Finite Cyclic Factor and the Extended Mixing Spectrum}\label{subsec:cyclic-scaling}
+
+On restricting $X_{\mathbf{p}}$ to $B_i = G_i \times C_{m_i}$, every coinduction from $\Delta_k$ ($k \neq i$) restricts to a Bernoulli shift of $B_i$ because $B_i \cap a \Delta_k a^{-1} = \{1\}$ for all $a \in \Gamma$, and the ambient $\Gamma$-Bernoulli shift restricts to a Bernoulli shift of $B_i$. If $p_i = \infty$, the remaining coinduction from $\Delta_i$ is itself $\Gamma$-Bernoulli, so the entire $B_i$-restriction is Bernoulli.
+
+Write $m = m_i$ and let $\overline{X} = X_{\mathbf{p}} / C_m$ carry the quotient probability measure. The induced action of $G_i$ on $\overline{X}$ is essentially free: a fixed $C_m$-orbit for a nonidentity $g \in G_i$ would force $g x = z x$ for some $z \in C_m$, a null set by freeness of $B_i$ and finiteness of $C_m$. Choosing one point from each $C_m$-orbit (for instance, the least point in a fixed Borel linear ordering after discarding a null set) gives a Borel transversal $T \subset X_{\mathbf{p}}$ of measure $1/m$ meeting every $B_i$-orbit. Under the normalized measure $m \mu|_T$, $T$ identifies with $\overline{X}$ and the restricted relation $\cR_{B_i}|_T$ identifies with $\cR_{G_i}$ on $\overline{X}$. Gaboriau's induction formula \cite[Proposition~II.6]{Gab00} gives
+\begin{equation}\label{eq:cyclic-scaling}
+\Cost(B_i, X_{\mathbf{p}}) - 1 = \frac{\Cost(G_i, \overline{X}) - 1}{m}.
+\end{equation}
+
+\begin{itemize}[leftmargin=2em]
+\item \emph{Case $p_i = \infty$.} Here $X_{\mathbf{p}}|_{G_i}$ is a Bernoulli shift of $G_i$ and the quotient map $X_{\mathbf{p}} \to \overline{X}$ is a $G_i$-equivariant factor map onto a free $G_i$-action; thus $\overline{X}$ is a free factor of an i.i.d.\ action of finitely generated $G_i$, so Ab\'ert--Weiss \cite[Corollary~2]{AW13} immediately yields $\Cost(G_i, \overline{X}) = c$. Explicitly, \cite[Corollary~2]{AW13} gives the upper bound $\Cost(G_i, \overline{X}) \le c$, and for the reverse bound any generating graphing $\Phi$ of $\cR_{G_i}$ on $\overline{X}$ decomposes by unique group displacements (freeness) into restrictions of $G_i$-translations; lifting those exact $G_i$-translations to the preimages of their domains in $X_{\mathbf{p}}$ yields a graphing of the same cost on $X_{\mathbf{p}}$ generating $\cR_{G_i}$, giving $\Cost(G_i, \overline{X}) \ge \Cost(G_i, X_{\mathbf{p}}) = c$. (This argument handles the single diagonal $C_m$-quotient without assuming that $\overline{X} = X_{\mathbf{p}} / C_m$ is isomorphic to a Bernoulli shift.)
+
+\item \emph{Case $p_i < \infty$.} Consider the Gaussian slot $p_i$ at the $m$ cosets $z \Delta_i$ ($z \in C_m$). Because $\sigma_i(z \Delta_i) = z$ and $h z = z h$ for all $h \in \Delta_i$, the cocycle in \eqref{eq:coinduction} equals $h$ for the $\Delta_i$-action and $1$ for the $C_m$-action; hence $\Delta_i$ acts diagonally by its Gaussian shift on these $m$ independent copies $Z^z$ ($z \in C_m$), while $C_m$ permutes the $m$ copies regularly. Their normalized sum
+\[
+\widetilde{Z} = m^{-1/2} \sum_{z \in C_m} Z^z
+\]
+is $C_m$-invariant and $\Delta_i$-equivariant, and its finite-dimensional distributions are centered Gaussian with the exact covariances $K_{q, n}$ of Section~\ref{subsec:gaussian-mixing} (and independence across distinct pairs $(q, n)$). Thus $\widetilde{Z}$ descends to a $\Delta_i$-factor of $\overline{X}$ isomorphic to $Z$, so Section~\ref{subsec:gaussian-mixing} gives $\Cost(\Delta_i, \overline{X}) = 1$. Applying \cite[Corollaire~IV.25]{Gab00} across the two cyclic HNN layers of $G_i$ yields $\Cost(G_i, \overline{X}) = 1$.
+\end{itemize}
+
+Combining \eqref{eq:cyclic-scaling} with Corollary~\ref{cor:amalgam-cost} yields the exact cost formula
+\begin{equation}\label{eq:mixing-cost}
+\Cost(\Gamma, X_{\mathbf{p}}) = 1 + (c - 1) \sum_{\{i \in I : \, p_i = \infty\}} \frac{1}{m_i}.
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:A}(3) and Theorem~\ref{thm:C}(2)]
+For $G^{(m)}$ ($|I| = m$, $m_i = 1$), setting $\mathbf{p} = (1, \dots, 1)$ gives $\Cost(G^{(m)}, X_{\mathbf{p}}) = 1$ and setting $\mathbf{p} = (\infty, \dots, \infty)$ gives $\Cost(G^{(m)}, X_{\mathbf{p}}) = 1 + m(c - 1) = c_m$, realizing both endpoints by free actions mixing of all orders with the common spectral-gap $F$-restriction; this proves Theorem~\ref{thm:A}(3).
+
+For Theorem~\ref{thm:C}(2), define $\Gamma_{\mix}$ by taking $I = \NN_{>0}$ with infinitely many blocks having $m_i = 1$ and exactly one block having $m_i = 2^j$ for each integer $j \ge 1$. Given any finite $w \in [1, \infty)$, let $q = \lfloor (w - 1)/(c - 1) \rfloor \in \NN$, set $p_i = \infty$ on exactly $q$ blocks with $m_i = 1$ and on the dyadic blocks $m_i = 2^j$ selected by a binary expansion of $(w - 1)/(c - 1) - q \in [0, 1)$, and set $p_i = 1$ on all remaining blocks; then \eqref{eq:mixing-cost} gives $\Cost(\Gamma_{\mix}, X_{\mathbf{p}}) = w$. Setting $p_i = \infty$ on infinitely many $m_i = 1$ blocks gives $\Cost(\Gamma_{\mix}, X_{\mathbf{p}}) = \infty$. Finally, all $L^2$-Betti numbers of $\Gamma_{\mix}$ vanish: each $G_i$ has $\beta_p^{(2)}(G_i) = 0$ for all $p \ge 0$ by Proposition~\ref{prop:structure}(3), and since $G_i$ has finite index $m_i$ in $B_i = G_i \times C_{m_i}$ (indeed $G_i \triangleleft B_i$), L\"uck \cite[Theorem~6.54(6b)]{Luc02} (or \cite[Theorem~7.2(2)]{Luc02}) gives $\beta_p^{(2)}(B_i) = 0$ for all $p \ge 0$. Because $D = \langle y_1 \rangle \cong \ZZ$ is infinite amenable, L\"uck \cite[Theorem~7.2(1), (4), (3)]{Luc02} applied successively to $D$, to each finite prefix amalgam, and to the directed union $\Gamma_{\mix}$ yields $\beta_p^{(2)}(\Gamma_{\mix}) = 0$ for every $p \ge 0$. This proves Theorem~\ref{thm:C}(2).
+\end{proof}
+
+\subsection{A Polish Topology on All-Orders Mixing Actions and Continuity of Slot Coding}\label{subsec:polish-topology}
+
+Let $\Gamma$ be a countable infinite group and $(X, \mu)$ a fixed standard nonatomic probability space. Recall that $\Aut(X, \mu)$ (measure-preserving Borel automorphisms modulo null sets) is Polish in the weak topology: it identifies with the surjective isometries of the separable complete measure algebra preserving $\emptyset$ (distance to $\emptyset$ and symmetric-difference distance recover inclusion and all Boolean operations, and any such isometry is realized on $[0, 1]$ by tracking dyadic partitions; on a countable dense algebra $\cA$ containing $\emptyset$, pairs $(T, S)$ satisfying $T(\emptyset) = S(\emptyset) = \emptyset$, $d(Ta, Tb) = d(a, b)$, $d(Sa, Sb) = d(a, b)$, and $d(Ta, b) = d(a, Sb)$ form a closed subspace of a countable product of complete separable metric spaces on which inversion is continuous). Hence $\Act(\Gamma, X, \mu) \subseteq \Aut(X, \mu)^\Gamma$ is Polish. Freeness is $G_\delta$: for each $g \in \Gamma \setminus \{1\}$, using refining finite separating partitions $\cP_m$, the fixed-point measure equals $\inf_m \sum_{P \in \cP_m} \mu(P \cap g P)$, so $\{\alpha : \mu(\{x : \alpha(g)x = x\}) = 0\} = \bigcap_{k \ge 1} \bigcup_{m \ge 1} \{\alpha : \sum_{P \in \cP_m} \mu(P \cap \alpha(g)P) < 1/k\}$ is $G_\delta$. Thus $\Free(\Gamma, X, \mu)$ is Polish in the weak topology.
+
+We introduce a natural finer Polish topology $\tau_{\mix}$ on $\Mix(\Gamma, X, \mu)$ (the free actions mixing of all orders) and on its closed subspace $\Mix_F(\Gamma, X, \mu)$ of actions restricting to the fixed Bernoulli action of $F$. Fix a countable Boolean algebra $\cA$ of measurable subsets of $X$ dense in measure. Define $\tau_{\mix}$ to be the weak topology augmented by uniform convergence over $\Gamma^k$ of every correlation function
+\begin{equation}\label{eq:correlation-func}
+\Phi_{E_1, \dots, E_k}^\alpha(g_1, \dots, g_k) := \mu\!\left(\bigcap_{i=1}^k \alpha(g_i) E_i\right)
+\end{equation}
+for every $k \ge 2$ and every tuple $(E_1, \dots, E_k) \in \cA^k$. The symmetric-difference estimate shows that $\tau_{\mix}$ does not depend on the choice of dense algebra $\cA$.
+
+\begin{proposition}[Polishness of $\tau_{\mix}$ and continuity of slot-depth coding]\label{prop:polish-mixing}
+\leavevmode
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+\item Equipped with $\tau_{\mix}$, both $\Mix(\Gamma, X, \mu)$ and $\Mix_F(\Gamma, X, \mu)$ are Polish spaces, and the Borel $\sigma$-algebra of $\tau_{\mix}$ coincides with the relative weak Borel $\sigma$-algebra.
+\item For $\Gamma \in \{G_\infty, \Gamma_{\mix}\}$, fix the strictly increasing enumeration $r \mapsto i(r)$ ($r \ge 1$) of the order-one block indices $\{i \in I : m_i = 1\}$ (so $i(r) = r$ for $G_\infty$). Map each binary array $z = (z_{r, \ell})_{r \ge 1, \, \ell \ge 0} \in (2^{\NN})^{\NN_{>0}}$ to the depth sequence $\mathbf{p}(z) = (p_i)_{i \in I}$ defined by $p_{i(r)} = 1 + \min\{\ell \ge 0 : z_{r, \ell} = 1\}$ when row $r$ contains a $1$, $p_{i(r)} = \infty$ when row $r$ is identically zero, and $p_i = 1$ for every block index $i$ with $m_i > 1$. Identifying the underlying space of $X_{\mathbf{p}(z)}$ with $(X, \mu)$ via a single fixed Borel probability isomorphism that intertwines the fixed Bernoulli restriction on $F$ (Section~\ref{subsec:block-control}), the map $z \mapsto X_{\mathbf{p}(z)}$ is continuous from $(2^{\NN})^{\NN_{>0}}$ into $(\Mix_F(\Gamma, X, \mu), \tau_{\mix})$ (hence also into the inherited weak topology) and satisfies
+\begin{equation}\label{eq:slot-cost}
+\Cost(\Gamma, X_{\mathbf{p}(z)}) = 1 + (c - 1) \cdot \#\{r \ge 1 : z_r \equiv 0\}.
+\end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For part~(1), let $\Gamma^* = \Gamma \cup \{\infty\}$ be the one-point compactification of discrete $\Gamma$, and for each $k \ge 2$ let $K_k \subseteq (\Gamma^*)^{k \times k}$ be the closure of the set $A_k$ of actual relative-position arrays $(g_i^{-1} g_j)_{1 \le i, j \le k}$ as $(g_1, \dots, g_k)$ ranges over $\Gamma^k$. Then $K_k$ is compact metrizable. By left-invariance of $\mu$, each $\Phi_{E_1, \dots, E_k}^\alpha$ factors through $A_k$. In any limiting array $M = (m_{ij}) \in K_k$, the relation $i \sim j \iff m_{ij} \in \Gamma$ is an equivalence relation on $\{1, \dots, k\}$ (finite entries stabilize along any approximating sequence and compose as relative products). Choosing a representative $r_C$ in each equivalence class $C$, along any sequence in $A_k$ converging to $M$, the relative positions within $C$ eventually equal $m_{r_C i}$ while distinct class representatives diverge pairwise. For any $\alpha \in \Mix(\Gamma, X, \mu)$, the correlation \eqref{eq:correlation-func} therefore converges to
+\[
+\widetilde{\Phi}_{E_1, \dots, E_k}^\alpha(M) := \prod_{C} \mu\!\left(\bigcap_{i \in C} \alpha(m_{r_C i}) E_i\right).
+\]
+This defines a continuous extension to $K_k$: given any sequence $M^{(n)} \to M$ in $K_k$, approximate each $M^{(n)}$ by an actual array $B^{(n)} \in A_k$ within $1/n$ in the metric of $K_k$ and within $1/n$ in $\widetilde{\Phi}$-value, and apply the convergence on $A_k$ to the diagonal sequence $B^{(n)} \to M$. At the fully separated array $M_\infty \in K_k$ (whose off-diagonal entries are all $\infty$, which lies in $K_k$ because $\Gamma$ is infinite), the value is $\prod_{i=1}^k \mu(E_i)$. Conversely, if every tuple in $\cA^k$ admits a continuous extension to $K_k$ taking the value $\prod_{i=1}^k \mu(E_i)$ at $M_\infty$, then $\alpha$ is mixing of all orders by approximation in measure.
+
+Consider the graph of the map $\alpha \mapsto (\widetilde{\Phi}_{\mathbf{E}}^\alpha)_{k \ge 2, \, \mathbf{E} \in \cA^k}$ inside the countable product of Polish spaces
+\[
+\Free(\Gamma, X, \mu) \times \prod_{k \ge 2} \prod_{\mathbf{E} \in \cA^k} C(K_k, \RR),
+\]
+where each $C(K_k, \RR)$ carries the supremum norm. By the characterization above, this graph is cut out precisely by the closed conditions $f_{\mathbf{E}}((g_i^{-1} g_j)) = \mu(\bigcap_i \alpha(g_i) E_i)$ for all $(g_1, \dots, g_k) \in \Gamma^k$ (each right-hand side is weakly continuous in $\alpha$) together with the closed condition $f_{\mathbf{E}}(M_\infty) = \prod_{i=1}^k \mu(E_i)$. Thus the graph is closed in a Polish space, hence Polish, and because $A_k$ is dense in $K_k$ its induced topology is precisely $\tau_{\mix}$. Fixing the restriction to $F$ imposes a further closed condition, so $(\Mix_F(\Gamma, X, \mu), \tau_{\mix})$ is Polish. Because uniform distances to fixed functions in $C(K_k, \RR)$ are suprema over the countable set $A_k$ of weakly continuous functions and $\tau_{\mix}$ is second countable, every $\tau_{\mix}$-open set is weakly Borel, so the Borel structures agree.
+
+For part~(2), formula \eqref{eq:slot-cost} is immediate from \eqref{eq:mixing-cost} because every block with $m_i > 1$ has $p_i = 1 < \infty$ and every order-one block $i(r)$ contributes $c - 1$ if $z_r \equiv 0$ and $0$ otherwise. To prove continuity into $\tau_{\mix}$, note that any cylinder set $E$ in the product space of $X_{\mathbf{p}}$ depends on finitely many ambient Bernoulli coordinates and finitely many block-coset-slot coordinates $(i, u, j)$. Under any acting element $g \in \Gamma$, formula \eqref{eq:coinduction} transports $E$ by permuting cosets while preserving the exact finite set of block-slot pairs $(i, j)$ (and applying the fixed cocycle from the fixed transversal $\sigma_i$). For a block-slot pair $(i, j)$, if $m_i > 1$ then the slot action is constant (independent of $z$), whereas if $i = i(r)$ then whether slot $j \ge 1$ of block $i(r)$ carries the Gaussian system or the Bernoulli shift is a clopen condition on the finitely many bits $z_{r, 0}, \dots, z_{r, j-1}$ (namely $z_{r, \ell} = 0$ for $0 \le \ell < j - 1$---an empty prefix when $j = 1$---and $z_{r, j-1} = 1$). Once those finitely many bits of $z$ agree for the block-slot pairs appearing in a single cylinder $E$ or a finite tuple of cylinders $(E_1, \dots, E_k)$, every translated cylinder $g E$ agrees modulo null sets for every $g \in \Gamma$ (giving weak continuity) and all correlation values $\mu(\bigcap_{s=1}^k g_s E_s)$ are constant uniformly over all $(g_1, \dots, g_k) \in \Gamma^k$. By symmetric-difference approximation of arbitrary sets in $\cA$ by finite cylinders, $z \mapsto X_{\mathbf{p}(z)}$ is continuous into $(\Mix_F(\Gamma, X, \mu), \tau_{\mix})$.
+\end{proof}
+
+\section{Sharp Bounds at Fixed Cyclic Index and Joint Subgroup Cost Wedges}\label{sec:wedge}
+
+Throughout this section, $d \ge 2$ denotes a fixed subgroup index. Ab\'ert and Nikolov \cite[p.~1659]{AN12} (cf.\ \cite[Problem~25.5]{KM04}) asked whether restricting a single essentially free p.m.p.\ action $X$ of a countable group $K$ to a finite-index subgroup $H \le K$ multiplies the cost excess $e(K, X) = \Cost(K, X) - 1$ by $[K : H]$, and singled out the fair binary Bernoulli shift in \cite[Remark~2, p.~1676]{AN12}. We now prove Theorem~\ref{thm:B}.
+
+\subsection{Universal Bounds and the Sharp \texorpdfstring{$1/d$}{1/d} Infimum for Fair Binary Bernoulli Shifts}\label{subsec:universal-bounds}
+
+\begin{proposition}[Universal bounds and sharp $1/d$ Bernoulli infimum]\label{prop:bernoulli-infimum}
+\leavevmode
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+\item Let $H \triangleleft K$ be an infinite normal subgroup of index $d \ge 2$ in a countable group $K$. For every essentially free p.m.p.\ action $X$ of $K$,
+\begin{equation}\label{eq:universal-bounds}
+e(K, X) \le e(H, X) \le d\,e(K, X).
+\end{equation}
+\item For every fixed $d \ge 2$ and $L > 0$, there exists a descending sequence $K_0 \triangleright K_1 \triangleright K_2 \triangleright \cdots$ of torsion-free word-hyperbolic virtually compact special $\ZZ$-linear Haagerup free-by-cyclic groups with $K_n / K_{n+1} \cong \ZZ/d\ZZ$ such that the fair binary Bernoulli shifts $X_n = \{0, 1\}^{K_n}$ satisfy $e(K_n, X_n) > L$ for all $n \ge 0$ and
+\begin{equation}\label{eq:sharp-infimum}
+\lim_{n \to \infty} \frac{e(K_{n+1}, X_n)}{d\,e(K_n, X_n)} = \frac{1}{d}.
+\end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+We first prove \eqref{eq:universal-bounds} without assuming ergodicity. For the lower bound $e(K, X) \le e(H, X)$, fix any integer $l \ge 2$ and choose $l$ distinct elements $T \subset H$. On the invariant free conull subset of $X$, define a finite-degree Borel graph by joining $x$ to $h x$ for each $h \in T^{-1} T \setminus \{1\}$. This graph admits a countable Borel partition into independent sets: fix a countable Borel family separating points of $X$, and assign each $x$ the least prefix length $N(x)$ for which its binary membership string distinguishes $x$ from all of its finitely many neighbors, together with that length-$N(x)$ string. Enumerating these countably many colors in sequence and greedily retaining at each stage all points of the current color having no previously retained neighbor yields a maximal Borel independent set $A \subset X$. By maximality, every point lies either in $A$ or adjacent to $A$ in the $T^{-1} T$-graph, so $A$ meets every $H$-orbit. By independence, the $l$ translates $t A$ ($t \in T$) are pairwise disjoint, so $\mu(A) \le 1/l$.
+
+Given any generating graphing $\Phi$ of $\cR_H$, fix $d - 1$ nontrivial coset representatives $k_1, \dots, k_{d-1}$ for $K / H$ and adjoin the partial translations $(A, k_i)$ ($1 \le i \le d - 1$). For any $x \in X$ and any $k_i$, choose $h \in H$ with $h x \in A$; moving $x \to h x$ inside $\cR_H$ and then $h x \to k_i h x$ via $(A, k_i)$ reaches $k_i h x = (k_i h k_i^{-1}) k_i x$, which lies in the $H$-orbit of $k_i x$ by normality of $H$ in $K$. Thus the augmented graphing generates $\cR_K$ at additional cost at most $(d - 1)/l$. Taking infima over $\Phi$ and sending $l \to \infty$ gives $\Cost(K, X) \le \Cost(H, X)$, i.e., $e(K, X) \le e(H, X)$.
+
+For the upper bound $e(H, X) \le d\,e(K, X)$, form the diagonal $K$-action on $X \times K/H$ equipped with the product of $\mu$ and the uniform probability measure on $K/H$. Any generating graphing of $\cR_K$ on $X$ decomposes by unique group displacements and lifts to a generating graphing of the diagonal action of identical cost, so $\Cost(K, X \times K/H) \le \Cost(K, X)$. On the other hand, $X \times \{H\}$ is a Borel complete section of measure $1/d$ whose induced relation identifies with $\cR_H$ on $X$. Gaboriau's induction formula \cite[Proposition~II.6]{Gab00} yields $e(H, X) = d\,e(K, X \times K/H) \le d\,e(K, X)$, proving \eqref{eq:universal-bounds}.
+
+For part~(2), choose $m \ge 1$ so large that $K = G^{(m)}$ from Section~\ref{subsec:hnn-layers} satisfies $m(c - 1) > L$, with height $\chi_K : K \to \ZZ$ and free kernel rank $r_K = m r_0$. For each $n \ge 0$, set
+\[
+K_n = \chi_K^{-1}(d^n \ZZ), \qquad b_n = e\bigl(K_n, \{0, 1\}^K\bigr),
+\]
+where $\{0, 1\}$ carries the fair $(1/2, 1/2)$ measure. By coset grouping, the restriction of $\{0, 1\}^K$ to $K_n$ is a Bernoulli shift of $K_n$, so Ab\'ert--Weiss \cite[Corollary~2]{AW13} identifies $b_n$ with the excess of every nontrivial Bernoulli shift of $K_n$; in particular, $e(K_n, X_n) = b_n$ for the fair binary shift $X_n = \{0, 1\}^{K_n}$. The restriction of $X_n$ to $K_{n+1}$ is a Bernoulli shift of $K_{n+1}$ with the $d$-fold product base $\{0, 1\}^d$, so a separate application of \cite[Corollary~2]{AW13} to $K_{n+1}$ gives $e(K_{n+1}, X_n) = b_{n+1}$. For every $n \ge 0$, $K_n / K_{n+1} \cong \ZZ/d\ZZ$, and $K_n$ is generated by the $r_K$ free generators of $\ker \chi_K$ together with $t^{d^n}$ for a height-one element $t \in K$. Applying \eqref{eq:universal-bounds} and the $(r_K + 1)$-generator upper bound gives
+\[
+L < m(c - 1) = b_0 \le b_n \le b_{n+1} \le r_K \qquad (n \ge 0).
+\]
+Thus $(b_n)$ converges monotonically to a finite positive limit $b_\infty \in (L, r_K]$, whence
+\[
+\lim_{n \to \infty} \frac{e(K_{n+1}, X_n)}{d\,e(K_n, X_n)} = \lim_{n \to \infty} \frac{b_{n+1}}{d\,b_n} = \frac{1}{d},
+\]
+proving \eqref{eq:sharp-infimum}. Each $K_n$ has finite index $d^n$ in $K$ and shares the same finite-rank free kernel $\ker \chi_K \cong F_{r_K}$, so each $K_n$ is torsion-free, word-hyperbolic, finite-rank free-by-cyclic, cocompactly $\CAT$ cubulated, virtually compact special, $\ZZ$-linear, residually finite, and Haagerup. By \eqref{eq:universal-bounds}, $1/d$ is the sharp universal lower bound over all normal index-$d$ pairs.
+\end{proof}
+
+\begin{remark}[Relation to $\Gamma_{\OAI}$ and distinction from Farber rank-gradient independence \cite{AN12}]\label{rem:oai-farber}
+The same cyclic-tower argument applies to the non-hyperbolic free-by-cyclic group $\Gamma_{\OAI} \cong F_{199} \rtimes \ZZ$ of \cite{OAI26} (taking $H_n$ to be the preimage of $d^n \ZZ$, where $e(H_n, \Bernoulli(H_n)) \in (0, 199]$ is nondecreasing by \eqref{eq:universal-bounds}---or via \cite[Corollary~2.48]{Gab25}---so consecutive ratios tend to $1$, and large excess follows by amalgamating copies over $\ZZ$ via Corollary~\ref{cor:amalgam-cost}). The new content of Proposition~\ref{prop:bernoulli-infimum}(2) is realizing this sharp $1/d$ failure with arbitrarily large excess inside the torsion-free word-hyperbolic virtually compact special $\ZZ$-linear Haagerup class, while Sections~\ref{subsec:two-blocks}--\ref{subsec:single-pair-wedge} establish the single-pair continuous joint-excess wedge of Theorem~\ref{thm:B}(2). Furthermore, the cyclic tower $(K_n)$ in Proposition~\ref{prop:bernoulli-infimum} retains $\ker \chi_K$, so it is not a Farber chain and does not establish dependence of rank gradient on a Farber chain \cite{AN12}. In fact, for any descending tower $(N_j)$ of finite-index normal subgroups that is cofinal among finite-index normal subgroups of $K = G^{(m)}$, the normalized rank excess tends to zero: for every $q \ge 1$, eventually $N_j \le K(q) := \chi_K^{-1}(q \ZZ)$, and applying the Schreier index bound inside $K(q)$ (generated by $r_K + 1$ elements, retaining coset-graph edges outside a spanning tree) gives
+\[
+\frac{\rank(N_j) - 1}{[K : N_j]} \le \frac{[K(q) : N_j] \, r_K}{[K : N_j]} = \frac{r_K}{q} \longrightarrow 0 \qquad (q \to \infty).
+\]
+\end{remark}
+
+\subsection{Two Block Types with Distinct Restriction Ratios}\label{subsec:two-blocks}
+
+We now fix $d \ge 2$, $L > 0$, and $0 < \varepsilon < d - 1$, and construct a single torsion-free hyperbolic virtually special free-by-cyclic pair $(P, N)$ of cyclic index $d$ realizing the entire closed wedge $\{0 \le u \le L,\; (1 + \varepsilon) u \le v \le d u\}$.
+
+Return to the single block $G$ of Section~\ref{subsec:hnn-layers} with height $\chi : G \to \ZZ$, and define the height subgroups
+\[
+H_k = \chi^{-1}(d^k \ZZ), \qquad \widetilde{\Delta}_k = \Delta \cap H_k, \qquad a_k = e\bigl(H_k, \Bernoulli(H_k)\bigr), \qquad a = a_0 = c - 1.
+\]
+By the argument of Proposition~\ref{prop:bernoulli-infimum}(2) applied to the single block $G = G^{(1)}$ (with any auxiliary lower bound in $(0, c - 1)$), we have $a_k \ge a > 0$ and $\lim_{k \to \infty} a_{k+1}/a_k = 1$. Fix $n \ge 0$ such that
+\[
+1 \le \rho := \frac{a_{n+1}}{a_n} < 1 + \varepsilon.
+\]
+
+For any threshold $p \in [0, 1]$, equip $Y = [0, 1] \times \widehat{\ZZ}$ (with Lebesgue--Haar product probability $\nu$) with the auxiliary p.m.p.\ $G$-action $\tau_p$ of Section~\ref{subsec:continuous-spectra}: an element $g \in \Delta$ acts trivially on $[0, p] \times \widehat{\ZZ}$ and by $(u, \zeta) \mapsto (u, \zeta + \chi(g))$ on $(p, 1] \times \widehat{\ZZ}$, every $y_i$ ($1 \le i \le 4$) acts trivially, and $F = \langle s_1, s_2 \rangle$ acts by a fixed nonatomic Bernoulli shift on $Y$ (independent of $p$). Take the diagonal product with a nonatomic Bernoulli shift restricted from the ambient group $P$ constructed below.
+
+We rely on two standard graph-of-groups observations:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+\item \emph{Finite graph-of-groups excess additivity.} If a finitely generated group $U$ is the fundamental group of a finite connected graph of groups with finitely generated vertex groups and infinite cyclic edge groups, then for every essentially free p.m.p.\ action $X$ of $U$, $e(U, X)$ equals the sum of $e(V_v, X)$ over the vertex groups $V_v$ of the graph. Indeed, assembling along a spanning tree by \cite[Th\'eor\`eme~IV.15]{Gab00} and adjoining each remaining edge by \cite[Corollaire~IV.25]{Gab00} adds excesses at each step (every intermediate group is finitely generated and every edge relation is hyperfinite of cost $1$ by \cite[Proposition~III.3]{Gab00}), while conjugating a vertex group preserves its cost via measure-preserving conjugacy of orbit relations.
+\item \emph{Orbit count for finite-index normal kernels.} When passing from the fundamental group $K$ of a finite connected graph of groups with infinite cyclic edge groups to the kernel $U = \ker \pi$ of a surjection $\pi : K \to Q$ onto a finite group $Q$, the $U$-orbits of vertices above a given vertex with stabilizer $V$ are indexed by $U \backslash K / V \cong Q / \pi(V)$ (and likewise for edges), with new vertex and edge stabilizers equal to the intersections with $U$ of conjugates of the original stabilizers. The quotient graph remains finite and connected, its edge groups remain infinite cyclic, and each new vertex group has finite index in a conjugate of an original vertex group.
+\end{enumerate}
+
+We now build two block types, each carrying an integral height, a marked primitive height-one element $y$, a surjection onto $\ZZ/d\ZZ$ sending $y \mapsto 1$, and a threshold-controlled action:
+
+\begin{itemize}[leftmargin=2em]
+\item \emph{First block type ($H_n$, ratio $\rho$).} Take $H_n$ with integral height $\chi / d^n$, marked height-one element $y = y_1^{d^n}$, and finite quotient $\pi_1 : H_n \to \ZZ/d\ZZ$ given by $(\chi / d^n) \bmod d$, whose kernel is $H_{n+1}$. Restrict $\tau_p$ to $H_n$ and take the diagonal product with an ambient Bernoulli factor. We claim the joint excesses $(e(H_n, X), e(H_{n+1}, X))$ equal
+\begin{equation}\label{eq:block-type-1}
+(p a_n, \; p a_{n+1}).
+\end{equation}
+Indeed, for $k \in \{n, n+1\}$, consider $\chi \bmod d^k$ on $G$. In the second HNN layer ($G$ over $\Delta^{(1)}$), $\Delta^{(1)}$ and both edge groups $\langle y_1 \rangle, \langle y_3 \rangle$ map onto $\ZZ/d^k\ZZ$, so $H_k$ has one vertex orbit (stabilizer $\Delta^{(1)} \cap H_k$) and infinite cyclic edge stabilizers. Inside $\Delta^{(1)}$, $\Delta$ and all edge groups $\langle u_j \rangle$ map onto $\ZZ/d^k\ZZ$, giving one vertex orbit with stabilizer $\widetilde{\Delta}_k$ and infinite cyclic edge stabilizers. Hence $e(H_k, X) = e(\widetilde{\Delta}_k, X)$. Applying this to the Bernoulli shift of $H_k$ first shows that $\Bernoulli(\widetilde{\Delta}_k)$ has excess $a_k$. On our diagonal product, $\widetilde{\Delta}_k$ leaves invariant the two slices $\{u \le p\}$ (measure $p$) and $\{u > p\}$ (measure $1 - p$), omitting the zero-mass slice when $p \in \{0, 1\}$. On $\{u \le p\}$ ($p > 0$), the auxiliary action is trivial, so the Fubini and \cite[Corollary~2]{AW13} calculation of Theorem~\ref{thm:continuous-spectra} gives normalized excess $a_k$. On $\{u > p\}$ ($p < 1$), we have $\widetilde{\Delta}_k = \ker(\chi|_\Delta) \rtimes \langle t^{d^k} \rangle$ (generated by $\ker(\chi|_\Delta)$ and $t^{d^k}$), where $t^{d^k} \in \widetilde{\Delta}_k$ translates $\widehat{\ZZ}$ by $+d^k$ while $\ker(\chi|_\Delta) \cong F_b$ acts trivially on $Y$. For every integer $q \ge 1$ coprime to $d$, translation by $d^k$ cycles transitively through all $q$ residue classes modulo $q$; taking $t^{d^k}$ everywhere and the $b$ kernel generators only on $\{\zeta \equiv 0 \pmod q\}$ generates $\cR_{\widetilde{\Delta}_k}$ on $\{u > p\}$ at normalized cost at most $1 + b/q$. Letting $q \to \infty$ (through integers coprime to $d$) gives normalized excess $0$. Weighting by $(p, 1 - p)$ proves \eqref{eq:block-type-1}.
+
+\item \emph{Second block type ($G$, ratio $d$).} Take $G$ with its original integral height $\chi$, marked height-one element $y = y_1$, and finite quotient $\lambda = \psi_y \bmod d : G \to \ZZ/d\ZZ$ (sending every $y_j \mapsto 1$ and killing $\Delta, s_1, s_2$). With the same threshold action $\tau_{p'}$ and ambient Bernoulli factor, the joint excesses $(e(G, X), e(\ker \lambda, X))$ equal
+\begin{equation}\label{eq:block-type-2}
+(p' a, \; d p' a).
+\end{equation}
+The first coordinate is \eqref{eq:block-type-1} for $k = 0$. For $\ker \lambda$: in the second HNN layer, $\Delta^{(1)}$ and $\langle y_1 \rangle, \langle y_3 \rangle$ map onto $\ZZ/d\ZZ$, so $\ker \lambda$ has one vertex orbit (stabilizer $\Delta^{(1)} \cap \ker \lambda$) and infinite cyclic edge stabilizers. In the first HNN layer ($\Delta^{(1)}$ over $\Delta$), $\lambda(\Delta) = 0$ while $\lambda(y_j) = 1$, so $\Delta^{(1)} \cap \ker \lambda$ has exactly $d$ vertex orbits (all with stabilizers conjugate to $\Delta$) and infinite cyclic edge stabilizers (conjugate to $\langle u_j \rangle \le \Delta$), over a connected finite quotient graph (the $d$ lifts of the $y_1$-loop form a $d$-cycle connecting all $d$ vertices). Summing vertex excesses gives $e(\ker \lambda, X) = d \, e(\Delta, X) = d p' a$, proving \eqref{eq:block-type-2}.
+\end{itemize}
+
+\subsection{One Hyperbolic Virtually Special Pair Realizing the Entire Closed Wedge}\label{subsec:single-pair-wedge}
+
+\begin{proof}[Proof of Theorem~\ref{thm:B}]
+Part~(1) is Proposition~\ref{prop:bernoulli-infimum}. For part~(2), choose positive integers $M_1, M_2$ with $M_1 a_n \ge L$ and $M_2 a \ge L$. Form $P$ by amalgamating $M_1$ copies of the first block $H_n$ and $M_2$ copies of the second block $G$ over their common marked infinite cyclic subgroup $\langle y \rangle$.
+
+The integral heights of all blocks agree on $y$ (value $1$) and define an epimorphism $\chi_P : P \to \ZZ$. Every block and the amalgamated edge group $\langle y \rangle$ map onto $\ZZ$ with $\langle y \rangle \cap \ker \chi_P = \{1\}$, so $\ker \chi_P$ is the free product of the finite-rank free height kernels of the $M_1 + M_2$ blocks, and $P \cong F_{r_P} \rtimes \ZZ$ is torsion-free and finite-rank free-by-cyclic. In each torsion-free hyperbolic block, $y$ has height $1$, so $y$ is primitive and $\langle y \rangle$ is maximal cyclic, malnormal, and quasiconvex. Iterating Martin \cite[Theorem~1.2]{Mar17} one block at a time proves that $P$ is word-hyperbolic. By the structural argument of Proposition~\ref{prop:structure}(2)--(3), $P$ acts freely and cocompactly on a $\CAT$ cube complex, is virtually compact special, embeds faithfully in $\SL_{N_P}(\ZZ)$, is residually finite, has the Haagerup property, and has $\beta_p^{(2)}(P) = 0$ for all $p \ge 0$.
+
+The finite quotient maps ($\pi_1$ on each first-type block and $\lambda$ on each second-type block) agree on $y$ (value $1 \pmod d$) and define a surjection $\pi_P : P \to \ZZ/d\ZZ$ with kernel $N = \ker \pi_P$. Representing $P$ as a star of groups with central vertex group $\langle y \rangle$ connected by one edge of group $\langle y \rangle$ to each of the $M_1 + M_2$ block vertices, every vertex group and edge group maps onto $\ZZ/d\ZZ$. Hence $N$ acts on the Bass--Serre tree of $P$ with one central vertex orbit (stabilizer $\langle y^d \rangle \cong \ZZ$, of excess $0$), one vertex orbit per block (stabilizer $H_{n+1}$ or $\ker \lambda$), and one edge orbit per block (stabilizer $\langle y^d \rangle \cong \ZZ$). Thus $N$ is the finite amalgam of those $M_1 + M_2$ block kernels over $\langle y^d \rangle$. Because $N$ has finite index $d$ in $P$, $N$ is also torsion-free, word-hyperbolic, finite-rank free-by-cyclic (restricting $\chi_P$ to $N$ yields finite-rank free kernel $\ker(\chi_P|_N) = \ker \chi_P \cap N$ of finite index in $\ker \chi_P$ and infinite cyclic image $\chi_P(N) \le \ZZ$), cocompactly $\CAT$ cubulated, virtually compact special, $\ZZ$-linear, residually finite, and Haagerup. By Corollary~\ref{cor:amalgam-cost}, excesses add over the $M_1 + M_2$ blocks for both $P$ and $N$.
+
+Equip every first-type block with threshold $p \in [0, 1]$ and every second-type block with threshold $p' \in [0, 1]$ on the common space $Y = [0, 1] \times \widehat{\ZZ}$; all blocks agree on $y$ (which acts trivially on $Y$). Take the diagonal product with a fixed nonatomic left Bernoulli shift of $P$ on $[0, 1]^P$, denoting the resulting free p.m.p.\ action by $X(p, p')$. In the first copy of the first-type block $H_n$, the subgroup $F = \langle s_1, s_2 \rangle$ has $\chi(s_j) = 0$, hence lies inside $H_{n+1} \le N$, and acts by the same fixed Bernoulli action of $F_2$ for all $(p, p')$ (giving the uniform spectral gap of Section~\ref{subsec:block-control}). By \eqref{eq:block-type-1}, \eqref{eq:block-type-2}, and Corollary~\ref{cor:amalgam-cost},
+\[
+u := e\bigl(P, X(p, p')\bigr) = M_1 a_n p + M_2 a p', \qquad v := e\bigl(N, X(p, p')\bigr) = \rho M_1 a_n p + d M_2 a p'.
+\]
+For any $(u, v)$ in the closed wedge $\{0 \le u \le L,\; (1 + \varepsilon) u \le v \le d u\}$, set
+\[
+p(u, v) = \frac{d u - v}{(d - \rho) M_1 a_n}, \qquad p'(u, v) = \frac{v - \rho u}{(d - \rho) M_2 a}.
+\]
+Since $1 \le \rho < 1 + \varepsilon < d$, we have $d - \rho > 0$, $0 \le d u - v \le (d - \rho) u \le (d - \rho) L$, and $0 \le v - \rho u \le (d - \rho) u \le (d - \rho) L$; together with $M_1 a_n \ge L$ and $M_2 a \ge L$, this ensures $p(u, v), p'(u, v) \in [0, 1]$ everywhere on the closed wedge, including $(0, 0)$ and the boundary rays. Putting $X_{u, v} := X(p(u, v), p'(u, v))$ gives $(e(P, X_{u, v}), e(N, X_{u, v})) = (u, v)$. Continuity of $(u, v) \mapsto X_{u, v}$ in the coordinatewise uniform topology follows verbatim from the generator discrepancy bound of Theorem~\ref{thm:continuous-spectra} (writing each fixed element of $P$ as a finite word in block generators and summing threshold discrepancies via measure preservation). Finally, for any $0 < u < v \le d u$, choosing $L \ge u$ and $0 < \varepsilon < \min\{d - 1, v/u - 1\}$ realizes $(u, v)$, completing the proof of Theorem~\ref{thm:B}.
+\end{proof}
+
+\section{Exact \texorpdfstring{$\Sigma^0_3$}{Sigma-0-3}-Completeness of Finite-Cost Free Actions}\label{sec:borel}
+
+We now prove Theorem~\ref{thm:D}. Let $(X, \mu)$ be a fixed standard nonatomic probability space. Following standard descriptive set-theoretic terminology, a subset $A$ of a Polish space $\cP$ is $\Sigma^0_3$-complete if $A \in \Sigma^0_3(\cP)$ and every $\Sigma^0_3$ subset $S$ of a zero-dimensional Polish space $W$ continuously reduces to $A$ (i.e., $S = f^{-1}(A)$ for some continuous $f : W \to \cP$). Since every zero-dimensional Polish space $W$ embeds homeomorphically as a $G_\delta$ subset of Cantor space $2^{\NN}$ (for instance, embedding Baire space $\NN^{\NN}$ as the $G_\delta$ subset of sequences with infinitely many $1$'s in $2^{\NN}$) and $\Sigma^0_3$ sets are closed under intersection with $G_\delta$ sets, a continuous reduction from every $\Sigma^0_3$ subset of $2^{\NN}$ suffices for $\Sigma^0_3$-completeness.
+
+\subsection{Upper Semicontinuity of Finitely Generated Cost and the \texorpdfstring{$\Sigma^0_3$}{Sigma-0-3} Upper Bound}\label{subsec:sigma03-upper}
+
+\begin{lemma}[Weak upper semicontinuity of finitely generated cost]\label{lem:usc}
+Let $H$ be a finitely generated infinite group. For every real number $\tau > 0$, the set $U_\tau(H) = \{\alpha \in \Free(H, X, \mu) : \Cost(H, \alpha) < \tau\}$ is open in the weak topology on $\Free(H, X, \mu)$.
+\end{lemma}
+
+\begin{proof}
+Fix $\alpha \in U_\tau(H)$, choose $\varepsilon > 0$ with $\Cost(H, \alpha) + 3\varepsilon < \tau$, and fix a finite generating set $S = \{h_1, \dots, h_s\}$ of $H$. Choose a generating graphing $\Phi$ of $\cR_\alpha$ with $C_\mu(\Phi) < \Cost(H, \alpha) + \varepsilon$. Decomposing each partial bijection of $\Phi$ by its unique group displacement (using essential freeness), write $\Phi$ as a countable family $\{(A_j, g_j)\}_{j \ge 1}$ of Borel sets $A_j \subseteq X$ and elements $g_j \in H$ with $\sum_{j=1}^\infty \mu(A_j) < \Cost(H, \alpha) + \varepsilon$.
+
+For each integer $N \ge 1$ and each finite signed index word $\mathbf{w} = ((j_1, \sigma_1), \dots, (j_L, \sigma_L))$ with $1 \le j_t \le N$ and $\sigma_t \in \{+1, -1\}$, define the group prefixes $w_0 = 1$ and $w_t = g_{j_t}^{\sigma_t} \cdots g_{j_1}^{\sigma_1}$ ($1 \le t \le L$). For any $\beta \in \Free(H, X, \mu)$, put $D^\beta(j, +1) = A_j$, $D^\beta(j, -1) = \beta(g_j)(A_j)$, and define the path-validity domain
+\[
+E_{\mathbf{w}}^\beta = \bigcap_{t=0}^{L-1} \beta(w_t)^{-1}\bigl(D^\beta(j_{t+1}, \sigma_{t+1})\bigr).
+\]
+For every $x \in E_{\mathbf{w}}^\beta$, the finite graphing $\Phi_N^\beta = \{(A_j, \beta(g_j))\}_{j=1}^N$ connects $x$ to $\beta(w_L)(x)$ along the $L$-step path specified by $\mathbf{w}$.
+
+For each $h_r \in S$, let $\cW(N, h_r)$ denote the set of finite words $\mathbf{w}$ with $1 \le j_t \le N$ and product $w_L = h_r$ in $H$. Because $\{(A_j, \alpha(g_j))\}_{j \ge 1}$ generates $\cR_\alpha$ on a conull set and $\alpha$ is essentially free, $\bigcup_{N \ge 1} \bigcup_{\mathbf{w} \in \cW(N, h_r)} E_{\mathbf{w}}^\alpha$ has measure $1$ for every $1 \le r \le s$. Hence there exist $N \ge 1$ and finite subsets $\cF_r \subseteq \cW(N, h_r)$ ($1 \le r \le s$) such that
+\[
+\mu\!\left(X \setminus \bigcup_{\mathbf{w} \in \cF_r} E_{\mathbf{w}}^\alpha\right) < \frac{\varepsilon}{2 s} \qquad (1 \le r \le s).
+\]
+Because $\beta \mapsto \beta(g)(B)$ is weakly continuous into the measure algebra for fixed $g \in H$ and Borel $B \subseteq X$, and finite intersections and unions are continuous in the measure algebra, the measure $\mu(X \setminus \bigcup_{\mathbf{w} \in \cF_r} E_{\mathbf{w}}^\beta)$ depends continuously on $\beta \in \Free(H, X, \mu)$. Choose a weak open neighborhood $V$ of $\alpha$ on which this measure is strictly less than $\varepsilon / s$ for all $1 \le r \le s$. For any $\beta \in V$, setting $R_r^\beta = X \setminus \bigcup_{\mathbf{w} \in \cF_r} E_{\mathbf{w}}^\beta$ and adjoining $\{(R_r^\beta, \beta(h_r))\}_{r=1}^s$ to $\Phi_N^\beta$ yields a graphing generating $\cR_\beta$ of cost
+\[
+\sum_{j=1}^N \mu(A_j) + \sum_{r=1}^s \mu(R_r^\beta) < \Cost(H, \alpha) + \varepsilon + s \cdot \frac{\varepsilon}{s} = \Cost(H, \alpha) + 2\varepsilon < \tau.
+\]
+Thus $V \subseteq U_\tau(H)$, proving that $U_\tau(H)$ is open.
+\end{proof}
+
+\begin{proposition}[$\Sigma^0_3$ upper bound]\label{prop:sigma03-upper}
+Let $\Gamma = *_{C, \, i \ge 1} H_i$ be any countable amalgam of finitely generated groups $H_i$ over a common infinite cyclic subgroup $C$, with finite prefixes $\Gamma_m = *_{C, \, 1 \le i \le m} H_i$. Then $\cF_{\fin}(\Gamma) = \{\alpha \in \Free(\Gamma, X, \mu) : \Cost(\Gamma, \alpha) < \infty\}$ is $\Sigma^0_3$ in the weak topology on $\Free(\Gamma, X, \mu)$, and hence also $\Sigma^0_3$ in any finer topology on any subspace of $\Free(\Gamma, X, \mu)$ (including $(\Mix_F(\Gamma, X, \mu), \tau_{\mix})$).
+\end{proposition}
+
+\begin{proof}
+By Corollary~\ref{cor:amalgam-cost}, $\Cost(\Gamma, \alpha) = \sup_{m \ge 1} \Cost(\Gamma_m, \alpha|_{\Gamma_m})$ for every $\alpha \in \Free(\Gamma, X, \mu)$, so
+\[
+\cF_{\fin}(\Gamma) = \bigcup_{M=1}^\infty \bigcap_{m=1}^\infty \left\{\alpha \in \Free(\Gamma, X, \mu) : \Cost(\Gamma_m, \alpha|_{\Gamma_m}) < M\right\}.
+\]
+Because restriction $\Free(\Gamma, X, \mu) \to \Free(\Gamma_m, X, \mu)$ is weakly continuous, each inner set is open by Lemma~\ref{lem:usc}, making $\cF_{\fin}(\Gamma)$ a countable union of $G_\delta$ sets ($\Sigma^0_3$). Passing to any subspace with a finer topology preserves $\Sigma^0_3$ membership by continuity of the inclusion.
+\end{proof}
+
+\subsection{Unique-Witness Reduction and Proof of \texorpdfstring{Theorem~\ref{thm:D}}{Theorem D}}\label{subsec:unique-witness}
+
+\begin{lemma}[Unique-witness reduction to finitely many zero rows]\label{lem:unique-witness}
+Let $S \subseteq 2^{\NN}$ be any $\Sigma^0_3$ set. There exists a continuous map $x \mapsto z(x) = (z_{r, \ell}(x))_{r \ge 1, \, \ell \ge 0}$ from $2^{\NN}$ to $(2^{\NN})^{\NN_{>0}}$ (with the product topology) such that for every $x \in 2^{\NN}$,
+\[
+x \in S \iff \{r \ge 1 : z_{r, \ell}(x) = 0 \text{ for all } \ell \ge 0\} \text{ is finite.}
+\]
+\end{lemma}
+
+\begin{proof}
+Write $x \in S \iff \exists i \in \NN \; \forall j \in \NN \; \exists k \in \NN \; P(x, i, j, k)$, where each slice $\{x \in 2^{\NN} : P(x, i, j, k)\}$ is clopen in $2^{\NN}$. For each $n \in \NN$, let $\cC_n$ be the countable set of candidate minimal failure tuples $\mathbf{c} = \bigl((j_0, \dots, j_n), \; (k_{i, j'})_{0 \le i \le n, \, 0 \le j' < j_i}\bigr)$ with $j_i, k_{i, j'} \in \NN$. Fix a bijection $\NN_{>0} \leftrightarrow \bigsqcup_{n \in \NN} (\{n\} \times \cC_n)$ so each row $r \ge 1$ corresponds to a unique $(n, \mathbf{c})$.
+
+For row $r \leftrightarrow (n, \mathbf{c})$ and column $\ell \in \NN$, set $z_{r, \ell}(x) = 1$ if either:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+\item there exist $0 \le i \le n$ and $0 \le j' < j_i$ such that $\neg P(x, i, j', k_{i, j'})$ holds, or $P(x, i, j', k')$ holds for some $0 \le k' < k_{i, j'}$; or
+\item there exist $0 \le i \le n$ and $0 \le k \le \ell$ such that $P(x, i, j_i, k)$ holds;
+\end{enumerate}
+and set $z_{r, \ell}(x) = 0$ otherwise. For fixed $(r, \ell)$, conditions~(1) and~(2) depend on finitely many triples $(i, j, k)$, so $\{x : z_{r, \ell}(x) = 1\}$ is clopen and $x \mapsto z(x)$ is continuous.
+
+Fix $x \in 2^{\NN}$ and $n \in \NN$. Row $r \leftrightarrow (n, \mathbf{c})$ is identically zero if and only if for every $0 \le i \le n$, $j_i$ is the least $j \in \NN$ satisfying $\forall k \in \NN, \, \neg P(x, i, j, k)$ and each $k_{i, j'}$ ($j' < j_i$) is the least witness for $P(x, i, j', k)$. Hence:
+\begin{itemize}[leftmargin=2em]
+\item if some $i \le n$ satisfies $\forall j \, \exists k \, P(x, i, j, k)$, no row in $\{n\} \times \cC_n$ is identically zero;
+\item if every $i \le n$ fails $\forall j \, \exists k \, P(x, i, j, k)$, then taking least $j_i$ and least $k_{i, j'}$ produces a unique $\mathbf{c} \in \cC_n$ with identically zero row.
+\end{itemize}
+Therefore $\{n\} \times \cC_n$ contributes $1$ all-zero row when $\forall i \le n \, \exists j \, \forall k \, \neg P(x, i, j, k)$ and $0$ otherwise. Consequently $z(x)$ has finitely many all-zero rows if and only if $\exists i \, \forall j \, \exists k \, P(x, i, j, k)$, i.e., $x \in S$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:D}]
+The $\Sigma^0_3$ upper bound in every stated space and topology is Proposition~\ref{prop:sigma03-upper}. For $\Sigma^0_3$-hardness, let $S \subseteq 2^{\NN}$ be any $\Sigma^0_3$ set and let $x \mapsto z(x) \in (2^{\NN})^{\NN_{>0}}$ be the continuous map of Lemma~\ref{lem:unique-witness}.
+
+For part~(2) (which simultaneously implies part~(1) as well), let $\Gamma \in \{G_\infty, \Gamma_{\mix}\}$ and compose $x \mapsto z(x)$ with the continuous map $z \mapsto X_{\mathbf{p}(z)} \in (\Mix_F(\Gamma, X, \mu), \tau_{\mix})$ of Proposition~\ref{prop:polish-mixing}(2). Because $\tau_{\mix}$ is finer than the inherited weak topology on $\Mix_F(\Gamma, X, \mu)$ and the inclusion $\Mix_F(\Gamma, X, \mu) \hookrightarrow \Free(\Gamma, X, \mu)$ is continuous, the composite map $x \mapsto X_{\mathbf{p}(z(x))}$ is continuous into $(\Mix_F(\Gamma, X, \mu), \tau_{\mix})$, into $\Mix_F(\Gamma, X, \mu)$ with the inherited weak topology, and into the closed subspace of $\Free(\Gamma, X, \mu)$ with fixed spectral-gap $F$-restriction in the weak topology. By \eqref{eq:slot-cost} and Lemma~\ref{lem:unique-witness},
+\[
+\Cost\bigl(\Gamma, X_{\mathbf{p}(z(x))}\bigr) = 1 + (c - 1) \cdot \#\{r \ge 1 : z_r(x) \equiv 0\} < \infty \iff x \in S.
+\]
+(As an alternative weak-topology remark for $G_\infty$ alone, one may omit the Gaussian mixing machinery and take the diagonal product of the ambient free $G_\infty$-Bernoulli shift on $[0, 1]^{G_\infty}$ with the auxiliary action on $Y_0 = \widehat{\ZZ}^{\NN_{>0}}$ in which $\Delta_r$ translates coordinate $j(r) = 1 + \min\{\ell \ge 0 : z_{r, \ell} = 1\}$ by $+\chi(g)$ when $z_r \not\equiv 0$ and acts trivially when $z_r \equiv 0$, keeping $y_{r, j}$ and $s_{r, k}$ ($r \ge 2$) trivial and $F$ acting by a fixed Bernoulli shift; the slice calculation of Theorem~\ref{thm:continuous-spectra} then gives cost $1$ on translating blocks and $c$ on all-zero blocks, with weak continuity on finite-coordinate cylinders.) This completes the proof of Theorem~\ref{thm:D}.
+\end{proof}
+
+\begin{remark}[Scope relative to Kechris--Miller and Bursics--Greb\'{\i}k--Vidny\'anszky]\label{rem:bgv-scope}
+Bursics, Greb\'{\i}k, and Vidny\'anszky \cite{BGV26} construct a counterexample to approximating cost by subgraphings of a prescribed Schreier graphing, and in \cite[Section~6, Problem~1]{BGV26} restate the question of Kechris and Miller \cite{KM04} asking whether there exists a Borel family $(E_x)_{x \in 2^{\NN}}$ of p.m.p.\ countable Borel equivalence relations for which $\{x : \Cost(E_x) < \infty\}$ is analytic complete ($\mathbf{\Sigma}^1_1$-complete). Theorem~\ref{thm:D} does not resolve analytic completeness for general Borel families of equivalence relations; rather, for free actions of a fixed countable group (where the natural complexity bound for countable cyclic amalgams of finitely generated groups is $\Sigma^0_3$), it proves that $\Sigma^0_3$-completeness is exact---even with vanishing $L^2$-Betti numbers, uniform spectral gap, and all-orders mixing.
+\end{remark}
+
+\section{Discussion}\label{sec:discussion}
+
+Theorems~\ref{thm:A}--\ref{thm:D} show that failure of fixed price, failure of fixed-index cost multiplicativity, continuous extended cost spectra, all-orders mixing, and maximal Borel complexity coexist inside the sharpest classical geometric class of non-positively curved groups: torsion-free word-hyperbolic, cocompactly $\CAT$ cubulated, virtually compact special, $\SL_N(\ZZ)$-linear, Haagerup free-by-cyclic groups with vanishing $L^2$-Betti numbers and their countable cyclic amalgams. Three natural questions remain open.
+
+\Needspace{5\baselineskip}
+\begin{openquestion}[All-orders mixing across the full interior of {$[1, c_m]$}]\label{oq:interior-mixing}
+Theorem~\ref{thm:A} realizes the entire closed interval $[1, c_m]$ continuously with uniform spectral gap on $G^{(m)}$ and realizes both endpoints $\{1, c_m\}$ by actions mixing of all orders, while Theorem~\ref{thm:C}(2) achieves all-orders mixing at every point of $[1, \infty]$ by passing to the cyclic-factor amalgam $\Gamma_{\mix}$. Does a single finitely generated torsion-free word-hyperbolic virtually compact special group $G^{(m)}$ realize every interior point $w \in (1, c_m)$ by an essentially free p.m.p.\ action that is mixing of all orders?
+\end{openquestion}
+
+\Needspace{5\baselineskip}
+\begin{openquestion}[Exact equality on the lower diagonal $v = u > 0$]\label{oq:diagonal}
+Theorem~\ref{thm:B}(2) realizes every closed sub-wedge $\{0 \le u \le L,\; (1 + \varepsilon) u \le v \le d u\}$ on a single torsion-free hyperbolic virtually special index-$d$ normal pair $(P, N)$ (and hence every pair $(u, v)$ with $0 < u < v \le d u$ on some such pair), while Proposition~\ref{prop:bernoulli-infimum}(2) approaches the lower diagonal $v = u$ asymptotically along a cyclic tower. Can exact equality $e(N, X) = e(P, X) > 0$ ever be attained for an essentially free p.m.p.\ action $X$ of a countable group $P$ and a proper finite-index normal subgroup $N \triangleleft P$?
+\end{openquestion}
+
+\Needspace{5\baselineskip}
+\begin{openquestion}[Analytic completeness for general Borel families]\label{oq:analytic-complete}
+Theorem~\ref{thm:D} establishes exact $\Sigma^0_3$-completeness of the finite-cost locus for free actions of the fixed countable amalgams $G_\infty$ and $\Gamma_{\mix}$, even inside the finer Polish mixing topology $\tau_{\mix}$. Does $\{x \in 2^{\NN} : \Cost(E_x) < \infty\}$ attain $\mathbf{\Sigma}^1_1$-completeness across a general Borel family $(E_x)_{x \in 2^{\NN}}$ of p.m.p.\ countable Borel equivalence relations (cf.\ \cite{KM04} and \cite[Section~6, Problem~1]{BGV26})?
+\end{openquestion}
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, steered by the author, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result and claim in this paper and assumes full responsibility for its correctness.
+
+\begin{thebibliography}{26}
+\raggedright
+
+\bibitem{AN12}
+M.~Ab\'ert and N.~Nikolov,
+\emph{Rank gradient, cost of groups and the rank versus Heegaard genus problem},
+J.\ Eur.\ Math.\ Soc.\ (JEMS) \textbf{14} (2012), no.~5, 1657--1677,
+\url{https://doi.org/10.4171/jems/344}
+
+\bibitem{AW13}
+M.~Ab\'ert and B.~Weiss,
+\emph{Bernoulli actions are weakly contained in any free action},
+Ergodic Theory Dynam.\ Systems \textbf{33} (2013), no.~2, 323--333,
+\url{https://doi.org/10.1017/s0143385711000988}
+
+\bibitem{Ago13}
+I.~Agol,
+\emph{The virtual Haken conjecture} (with an appendix by I.~Agol, D.~Groves, and J.~F.~Manning),
+Doc.\ Math.\ \textbf{18} (2013), 1045--1087,
+\url{https://doi.org/10.4171/dm/421}
+
+\bibitem{BFH97}
+M.~Bestvina, M.~Feighn, and M.~Handel,
+\emph{Laminations, trees, and irreducible automorphisms of free groups},
+Geom.\ Funct.\ Anal.\ \textbf{7} (1997), no.~2, 215--244,
+\url{https://doi.org/10.1007/pl00001618}
+
+\bibitem{BH99}
+M.~R.~Bridson and A.~Haefliger,
+\emph{Metric Spaces of Non-Positive Curvature},
+Grundlehren der mathematischen Wissenschaften, vol.~319, Springer-Verlag, Berlin, 1999,
+\url{https://doi.org/10.1007/978-3-662-12494-9}
+
+\bibitem{Bri00}
+P.~Brinkmann,
+\emph{Hyperbolic automorphisms of free groups},
+Geom.\ Funct.\ Anal.\ \textbf{10} (2000), no.~5, 1071--1089,
+\url{https://doi.org/10.1007/pl00001647}
+
+\bibitem{BGV26}
+B.~Bursics, J.~Greb\'{\i}k, and Z.~Vidny\'anszky,
+\emph{A counterexample to the subgraphings approximate the cost problem},
+preprint (November 15, 2026), arXiv:2611.20262v1,
+\url{https://arxiv.org/abs/2611.20262}
+
+\bibitem{DJ00}
+M.~W.~Davis and T.~Januszkiewicz,
+\emph{Right-angled Artin groups are commensurable with right-angled Coxeter groups},
+J.\ Pure Appl.\ Algebra \textbf{153} (2000), no.~3, 229--235,
+\url{https://doi.org/10.1016/s0022-4049(99)00175-9}
+
+\bibitem{DES26}
+M.~Donoso-Echenique and E.~Silva,
+\emph{The first $\ell^2$-Betti number, cost and rank gradient of few-relator random groups},
+preprint (October 21, 2026), arXiv:2610.29502v1,
+\url{https://arxiv.org/abs/2610.29502}
+
+\bibitem{Gab00}
+D.~Gaboriau,
+\emph{Co\^ut des relations d'\'equivalence et des groupes},
+Invent.\ Math.\ \textbf{139} (2000), no.~1, 41--98,
+\url{https://doi.org/10.1007/s002229900019}
+
+\bibitem{Gab02}
+D.~Gaboriau,
+\emph{Invariants $\ell^2$ de relations d'\'equivalence et de groupes},
+Publ.\ Math.\ Inst.\ Hautes \'Etudes Sci.\ \textbf{95} (2002), 93--150,
+\url{https://doi.org/10.1007/s102400200002}
+
+\bibitem{Gab25}
+D.~Gaboriau,
+\emph{Around the orbit equivalence theory, measure equivalence, cost and $\ell^2$ Betti numbers},
+lecture notes, ENS-Lyon, October 3, 2025.
+
+\bibitem{HW15}
+M.~F.~Hagen and D.~T.~Wise,
+\emph{Cubulating hyperbolic free-by-cyclic groups: the general case},
+Geom.\ Funct.\ Anal.\ \textbf{25} (2015), no.~1, 134--179,
+\url{https://doi.org/10.1007/s00039-015-0314-y}
+
+\bibitem{HW08}
+F.~Haglund and D.~T.~Wise,
+\emph{Special cube complexes},
+Geom.\ Funct.\ Anal.\ \textbf{17} (2008), no.~5, 1551--1620,
+\url{https://doi.org/10.1007/s00039-007-0629-4}
+
+\bibitem{HW99}
+T.~Hsu and D.~T.~Wise,
+\emph{On linear and residual properties of graph products},
+Michigan Math.\ J.\ \textbf{46} (1999), no.~2, 251--259,
+\url{https://doi.org/10.1307/mmj/1030132408}
+
+\bibitem{KP15}
+I.~Kapovich and C.~Pfaff,
+\emph{A train track directed random walk on $\Out(F_r)$},
+Internat.\ J.\ Algebra Comput.\ \textbf{25} (2015), no.~5, 745--798 (arXiv:1409.8044v4),
+\url{https://doi.org/10.1142/s0218196715500186}
+
+\bibitem{KM04}
+A.~S.~Kechris and B.~D.~Miller,
+\emph{Topics in Orbit Equivalence},
+Lecture Notes in Mathematics, vol.~1852, Springer-Verlag, Berlin, 2004,
+\url{https://doi.org/10.1007/b99421}
+
+\bibitem{Kri26}
+A.~Kriebel,
+\emph{$L^2$-acyclicity and cost for a rank-$100$ amalgam},
+Zenodo preprint (October 6, 2026),
+\url{https://doi.org/10.5281/zenodo.23203732}
+
+\bibitem{Lev95}
+G.~Levitt,
+\emph{On the cost of generating an equivalence relation},
+Ergodic Theory Dynam.\ Systems \textbf{15} (1995), no.~6, 1173--1181,
+\url{https://doi.org/10.1017/s0143385700009846}
+
+\bibitem{LL00}
+G.~Levitt and M.~Lustig,
+\emph{Most automorphisms of a hyperbolic group have very simple dynamics},
+Ann.\ Sci.\ \'Ecole Norm.\ Sup.\ (4) \textbf{33} (2000), no.~4, 507--517,
+\url{https://doi.org/10.1016/s0012-9593(00)00120-8}
+
+\bibitem{Luc02}
+W.~L\"uck,
+\emph{$L^2$-Invariants: Theory and Applications to Geometry and $K$-Theory},
+Ergebnisse der Mathematik und ihrer Grenzgebiete (3), vol.~44, Springer-Verlag, Berlin, 2002,
+\url{https://doi.org/10.1007/978-3-662-04687-6}
+
+\bibitem{Mar17}
+A.~Martin,
+\emph{Complexes of groups and geometric small cancelation over graphs of groups},
+Bull.\ Soc.\ Math.\ France \textbf{145} (2017), no.~2, 193--223,
+\url{https://doi.org/10.24033/bsmf.2734}
+
+\bibitem{NR97}
+G.~A.~Niblo and L.~D.~Reeves,
+\emph{Groups acting on $\CAT$ cube complexes},
+Geom.\ Topol.\ \textbf{1} (1997), no.~1, 1--7,
+\url{https://doi.org/10.2140/gt.1997.1.1}
+
+\bibitem{OAI26}
+OpenAI,
+\emph{A group without fixed price},
+preprint (October 5, 2026),
+\url{https://github.com/openai/math}
+
+\bibitem{OW80}
+D.~S.~Ornstein and B.~Weiss,
+\emph{Ergodic theory of amenable group actions. I. The Rohlin lemma},
+Bull.\ Amer.\ Math.\ Soc.\ (N.S.) \textbf{2} (1980), no.~1, 161--164,
+\url{https://doi.org/10.1090/s0273-0979-1980-14702-3}
+
+\bibitem{PW26}
+A.~Poulin and K.~Wr\'obel,
+\emph{Cost of one-relator groups},
+preprint (November 2, 2026), arXiv:2606.23506v2,
+\url{https://arxiv.org/abs/2606.23506}
+
+\end{thebibliography}
+
+\end{document}
