@@ -1,0 +1,166 @@
+version: v0.4
+project:
+  name: Malnormality in F_100, delta-hyperbolic Schottky F_2 embedding, Cayley tree spectral gap, CAT(0) wall-metric Gaussian kernel PSD, and unique-witness Sigma^0_3 Cantor reduction
+  description: >-
+    The compared statement uses only Mathlib definitions, zero custom
+    definitions, zero custom interface structures, and zero custom axioms, and
+    its proof uses zero custom axioms and imports only Mathlib together with
+    the unconditional HyperbolicCost proof modules (MalnormalityAndFibering,
+    SchottkyAndSpectralGap, WallKernelAndSpectra, Sigma03UniqueWitness, backed
+    by Core, with zero conditional interfaces). Lean proves five core
+    unconditional engines of Hyperbolic Groups Break Abert-Nikolov's (2012)
+    Cost Multiplicativity at Every Index: (1) free basis and exact malnormality
+    of J = <b_1, ..., b_99, a b_1 ... a b_99 a> in FreeGroup (Fin 100) via the
+    199-vertex Stallings folded graph (Section 2.2, Lemma 2.2); (2) quasiconvex
+    Schottky F_2 linear quasi-isometric and free embedding in any left-invariant
+    delta-hyperbolic metric group (Section 2.1, Lemma 2.1); (3) uniform
+    2*sqrt(3) adjacency norm and sqrt(3)/2 < 1 spectral gap on the 4-regular
+    Cayley tree of F_2 (Section 4.3); (4) Hagen-Wise CAT(0) wall-metric
+    conditional negative definiteness and Gaussian covariance kernel K_{q,n}
+    positive semidefiniteness (Section 4.1); and (5) unique-witness continuous
+    Sigma^0_3 reduction on Cantor space to finitely many all-zero rows
+    (Section 6.2, Lemma 6.3). External geometric-group-theory, ergodic-theory,
+    and descriptive-set-theory constructions (Rips/Wise/Agol virtual specialness
+    and hyperbolicity of G^(m), L^2-Betti vanishing, Gaboriau cost identities,
+    Abert-Weiss Bernoulli lower bounds, Polish weak and tau_mix action spaces,
+    and Theorems A-D of Sections 1, 3, 5, and 6) remain outside the comparison.
+  authors: [Dave Goel]
+  license: Apache-2.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [math.GR, math.DS, math.LO]
+  msc2020: [20F67, 37A20, 03E15]
+sources:
+- title: "Hyperbolic Groups Break Abért–Nikolov's (2012) Cost Multiplicativity at Every Index"
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25185506
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25185506
+  relationship: formalizes
+  note: >-
+    Public v1.06 TeX (commit 48bba5d2b59816b4a8bbc6b960c3b02157ac3392),
+    Section 2.1 (Lemma 2.1, lines 316-365), Section 2.2 (Lemma 2.2,
+    lines 377-427), Section 4.1 (lines 683-720), Section 4.3 (lines 819-836),
+    and Section 6.2 (Lemma 6.3, lines 1054-1085).
+- title: "Rank gradient, cost of groups and the rank versus Heegaard genus problem"
+  authors: [Miklós Abért, Nikolay Nikolov]
+  id: 10.4171/jems/344
+  type: paper
+  location: https://doi.org/10.4171/jems/344
+  relationship: background
+  note: Rank gradient and fixed-index cost multiplicativity question addressed by the paper.
+- title: "Coût des relations d'équivalence et des groupes"
+  authors: [Damien Gaboriau]
+  id: 10.1007/s002229900019
+  type: paper
+  location: https://doi.org/10.1007/s002229900019
+  relationship: background
+  note: Foundational theory of cost of countable equivalence relations and groups.
+- title: "Cubulating hyperbolic free-by-cyclic groups: the general case"
+  authors: [Mark F. Hagen, Daniel T. Wise]
+  id: 10.1007/s00039-015-0314-y
+  type: paper
+  location: https://doi.org/10.1007/s00039-015-0314-y
+  relationship: background
+  note: CAT(0) cubical wall-space framework underlying the Gaussian covariance kernel in Section 4.1.
+- title: "Bernoulli actions are weakly contained in any free action"
+  authors: [Miklós Abért, Benjamin Weiss]
+  id: 10.1017/s0143385711000988
+  type: paper
+  location: https://doi.org/10.1017/s0143385711000988
+  relationship: background
+  note: Weak containment of Bernoulli shifts used in the ergodic-theoretic cost spectrum background.
+prover:
+  name: Lean
+  version: v4.35.0
+dependencies:
+- name: mathlib
+  version: v4.35.0
+artifacts:
+  lean_root: .
+  lean_toolchain: lean-toolchain
+  lakefile: lakefile.toml
+  lake_manifest: lake-manifest.json
+  challenge_module: RegistryChallenge
+  solution_module: RegistrySolution
+  comparator_config: comparator.json
+  verification_script: scripts/check.sh
+  readme: README.md
+  reading_guide: WHAT_TO_READ.md
+  claim_map: CLAIM_MAP.tsv
+  axiom_probe: PrintAxioms.lean
+  frozen_manifest: FROZEN_STATEMENTS_SHA256SUMS
+  kernel_replay_script: scripts/kernel_replay.sh
+summary:
+  title: Malnormality in F_100, delta-hyperbolic Schottky F_2 embedding, Cayley tree spectral gap, CAT(0) wall-metric Gaussian kernel PSD, and unique-witness Sigma^0_3 Cantor reduction
+  abstract: >-
+    Lean proves the free basis and exact malnormality of
+    J = <b_1, ..., b_99, a b_1 ... a b_99 a> in F_100 via the 199-vertex
+    Stallings folded graph, the quasiconvex Schottky F_2 linear quasi-isometric
+    and free embedding in any delta-hyperbolic metric group, the 2*sqrt(3)
+    adjacency norm and sqrt(3)/2 < 1 uniform spectral gap on the 4-regular
+    Cayley tree of F_2, conditional negative definiteness of CAT(0) hyperplane
+    distance with positive semidefiniteness of the Gaussian covariance kernel
+    K_{q,n}, and the unique-witness continuous Sigma^0_3 reduction on Cantor
+    space, using zero custom definitions and zero custom axioms.
+status:
+  completeness: partial
+  scope: >-
+    HyperbolicCostTarget.hyperbolic_cost_malnormality_schottky_spectral_wall_and_sigma03
+    alone is compared. Zero custom definitions, zero custom interface
+    structures, and zero custom axioms are used. RegistryChallenge imports only
+    Mathlib and contains one intentional comparison placeholder.
+    RegistrySolution imports Mathlib together with the unconditional modules
+    HyperbolicCost.MalnormalityAndFibering,
+    HyperbolicCost.SchottkyAndSpectralGap,
+    HyperbolicCost.WallKernelAndSpectra, and
+    HyperbolicCost.Sigma03UniqueWitness (backed by HyperbolicCost.Core), with
+    zero open proofs and zero custom axioms.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    tool_setup: >-
+      Under the author's direction Google Gemini authored, proved, and packaged
+      the standalone HyperbolicCostTarget formalization and its unconditional
+      HyperbolicCost proof modules. Separate Google Gemini sessions
+      independently reviewed the statement, scope, and package and verified the
+      proofs. No human review is claimed.
+fidelity:
+  divergences: >-
+    The formalization establishes the five core unconditional pure-Mathlib
+    engines of Sections 2.1-2.2, 4.1, 4.3, and 6.2 (Lemmas 2.1, 2.2, and 6.3,
+    Section 4.1 wall-metric Gaussian kernel, and Section 4.3 F_2 spectral gap)
+    verbatim with zero custom definitions. External geometric-group-theory,
+    ergodic-theory, and descriptive-set-theory constructions (Rips/Wise/Agol
+    virtual specialness and hyperbolicity of G^(m), L^2-Betti vanishing,
+    Gaboriau cost identities, Abert-Weiss Bernoulli lower bounds, Polish weak
+    and tau_mix action spaces, and Theorems A-D) remain outside the comparison.
+review:
+  status: agent-reviewed
+  reviewers:
+  - Google Gemini
+  notes: >-
+    Independent sessions checked all five parts of
+    HyperbolicCostTarget.hyperbolic_cost_malnormality_schottky_spectral_wall_and_sigma03
+    and verified exact scope and printed numbering against public v1.06.
+alignment:
+  namespace: HyperbolicCostTarget
+  statements:
+  - source: >-
+      (1) Free basis and exact malnormality of
+      J = <b_1, ..., b_99, a b_1 ... a b_99 a> in FreeGroup (Fin 100)
+      (Section 2.2, Lemma 2.2). (2) Quasiconvex Schottky F_2 linear
+      quasi-isometric and free embedding in any left-invariant delta-hyperbolic
+      metric group (Section 2.1, Lemma 2.1). (3) Uniform 2*sqrt(3) adjacency
+      norm and sqrt(3)/2 < 1 spectral gap on the 4-regular Cayley tree of F_2
+      (Section 4.3). (4) Hagen-Wise CAT(0) wall-metric conditional negative
+      definiteness and Gaussian covariance kernel K_{q,n} positive
+      semidefiniteness (Section 4.1). (5) Unique-witness continuous Sigma^0_3
+      reduction on Cantor space to finitely many all-zero rows (Section 6.2,
+      Lemma 6.3).
+    lean: HyperbolicCostTarget.hyperbolic_cost_malnormality_schottky_spectral_wall_and_sigma03
+    module: RegistryChallenge
+    status: proved
