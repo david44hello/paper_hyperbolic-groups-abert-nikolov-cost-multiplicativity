@@ -9,7 +9,7 @@ Only 32-byte SHA-256 hashes left the author's workstation to obtain these proofs
 - **Proof Package Generated:** `2026-12-23 16:31:51 UTC`
 - **Manifest (`SHA256SUMS.txt`) SHA-256:** `b2713937ab94be2c2efa9780b1f4a232b8be0a39270542d38b07a9734aa67c6a`
 - **RFC 3161 Trusted Timestamp (Instant UTC):** **VERIFIED — 2026-12-23 16:31:49 UTC** (signed by DigiCert, serial `0x0A6B7E8CFB71EA3BC6375213F2134226`; verified locally with OpenSSL against system CA root bundle)
-- **OpenTimestamps (Bitcoin Blockchain):** **Pending Bitcoin confirmation — submitted 2026-12-23 16:31 UTC** (4 public Bitcoin calendar(s) committed; Bitcoin block inclusion typically completes in 1–2 hours; not yet Bitcoin-confirmed)
+- **OpenTimestamps (Bitcoin Blockchain):** **Confirmed in Bitcoin block #981332 at 2026-12-23 18:01:27 UTC** (block hash `0000000000000000000002a5beb1e48824d5019623462edd12c3b82c582758c0`; cryptographically verified merkle root)
 
 ## Certified Files & Exact SHA-256 Fingerprints
 | File | Size (bytes) | SHA-256 |
@@ -20,8 +20,8 @@ Only 32-byte SHA-256 hashes left the author's workstation to obtain these proofs
 ## Cryptographic Proof Files in This Folder
 - **RFC 3161 (`.tsr`):** `SHA256SUMS.txt.tsr` certifies `SHA256SUMS.txt` (SHA-256 `b2713937ab94be2c2efa9780b1f4a232b8be0a39270542d38b07a9734aa67c6a`) at **`2026-12-23 16:31:49 UTC`** via DigiCert (`http://timestamp.digicert.com`), status: **VERIFIED**.
 - **RFC 3161 (`.tsr`):** `hyperbolic_groups_abert_nikolov_cost_multiplicativity_v3_frozen.pdf.tsr` certifies `hyperbolic_groups_abert_nikolov_cost_multiplicativity_v3_frozen.pdf` (SHA-256 `b3bf39103ee18ed7159e536369c277680839612555ddb08b870c985fce7f1eb2`) at **`2026-12-23 16:31:49 UTC`** via DigiCert (`http://timestamp.digicert.com`), status: **VERIFIED**.
-- **OpenTimestamps (`.ots`):** `SHA256SUMS.txt.ots` certifies `SHA256SUMS.txt` (SHA-256 `b2713937ab94be2c2efa9780b1f4a232b8be0a39270542d38b07a9734aa67c6a`) — **Pending Bitcoin confirmation — submitted 2026-12-23 16:31 UTC** (calendars: `https://alice.btc.calendar.opentimestamps.org`, `https://bob.btc.calendar.opentimestamps.org`, `https://btc.calendar.catallaxy.com`, `https://finney.calendar.eternitywall.com`).
-- **OpenTimestamps (`.ots`):** `hyperbolic_groups_abert_nikolov_cost_multiplicativity_v3_frozen.pdf.ots` certifies `hyperbolic_groups_abert_nikolov_cost_multiplicativity_v3_frozen.pdf` (SHA-256 `b3bf39103ee18ed7159e536369c277680839612555ddb08b870c985fce7f1eb2`) — **Pending Bitcoin confirmation — submitted 2026-12-23 16:31 UTC** (calendars: `https://alice.btc.calendar.opentimestamps.org`, `https://bob.btc.calendar.opentimestamps.org`, `https://btc.calendar.catallaxy.com`, `https://finney.calendar.eternitywall.com`).
+- **OpenTimestamps (`.ots`):** `SHA256SUMS.txt.ots` certifies `SHA256SUMS.txt` (SHA-256 `b2713937ab94be2c2efa9780b1f4a232b8be0a39270542d38b07a9734aa67c6a`) — **Confirmed in Bitcoin block #981332 at `2026-12-23 18:01:27 UTC`** (block `0000000000000000000002a5beb1e48824d5019623462edd12c3b82c582758c0`).
+- **OpenTimestamps (`.ots`):** `hyperbolic_groups_abert_nikolov_cost_multiplicativity_v3_frozen.pdf.ots` certifies `hyperbolic_groups_abert_nikolov_cost_multiplicativity_v3_frozen.pdf` (SHA-256 `b3bf39103ee18ed7159e536369c277680839612555ddb08b870c985fce7f1eb2`) — **Confirmed in Bitcoin block #981332 at `2026-12-23 18:01:27 UTC`** (block `0000000000000000000002a5beb1e48824d5019623462edd12c3b82c582758c0`).
 
 ## Public Links & Third-Party Web Archives
 - **Zenodo:** https://zenodo.org/records/25572898
