@@ -71,6 +71,8 @@
 \DeclareMathOperator{\id}{id}
 \DeclareMathOperator{\diag}{diag}
 
+\usepackage{xurl}
+\dimen\footins=9.2in
 \begin{document}
 
 \title[Hyperbolic Groups Break Ab\'ert--Nikolov's (2012) Cost Multiplicativity]{Hyperbolic Groups Break Ab\'ert--Nikolov's (2012) Cost Multiplicativity at Every Index}
@@ -84,13 +86,23 @@
 
 \begin{center}
 \vspace{-0.9em}
-{\small First version: December 13, 2026. This version: December 13, 2026.}
+{\small \href{https://doi.org/10.5281/zenodo.25185507}{December 13, 2026}\textsuperscript{\normalfont 1} \textperiodcentered{} \href{https://mathpreprints.org/LPQLV.ZZULB}{mathpreprints.org/LPQLV.ZZULB}}
 \vspace{0.35em}
 \end{center}
 
 \begin{abstract}
-We prove four theorems on Gaboriau's cost invariant for torsion-free word-hyperbolic, cocompactly $\CAT$ cubulated, virtually compact special, $\ZZ$-linear, Haagerup free-by-cyclic groups and their countable cyclic amalgams, all with vanishing $L^2$-Betti numbers. First, for every $L > 1$, we construct such a finite-rank group whose exact cost spectrum on free probability-measure-preserving actions is a closed interval $[1, c]$ with $c > L$, realized continuously with a uniform spectral gap and with all-orders mixing endpoints. Second, at every fixed cyclic index $d \ge 2$, we refute Ab\'ert and Nikolov's (2012) cost-minus-one multiplicativity problem sharply down to $1/d$ on fair binary Bernoulli shifts, and fill the closed joint-excess wedge continuously with spectral gap on a single hyperbolic pair. Third, two countable amalgams realize the full extended spectrum $[1, \infty]$, continuously with spectral gap and via all-orders mixing actions. Fourth, for both countable amalgams, finite-cost free actions are $\Sigma^0_3$-complete in the weak and finer Polish mixing topologies.
+We prove four theorems on Gaboriau's cost invariant for torsion-free word-hyperbolic, cocompactly $\CAT$ cubulated, virtually compact special, $\ZZ$-linear, Haagerup free-by-cyclic groups and their countable cyclic amalgams, all with vanishing $L^2$-Betti numbers. First, for every $L > 1$, we construct such a finite-rank group whose exact cost spectrum on free probability-measure-preserving actions is a closed interval $[1, c]$ with $c > L$, realized continuously with a uniform spectral gap and with all-orders mixing endpoints. Second, at every fixed cyclic index $d \ge 2$, we refute Ab\'ert and Nikolov's (2012) cost-minus-one multiplicativity problem sharply down to $1/d$ on fair binary Bernoulli shifts, and fill the closed joint-excess wedge continuously with spectral gap on a single hyperbolic pair. Third, two countable amalgams realize the full extended spectrum $[1, \infty]$, continuously with spectral gap and via all-orders mixing actions. Fourth, for both countable amalgams, finite-cost free actions are $\Sigma^0_3$-complete in the weak and finer Polish mixing topologies.\footnotemark[2]
 \end{abstract}
+{\renewcommand{\footnotesize}{\fontsize{5.5}{6.3}\selectfont}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://github.com/david44hello/paper_hyperbolic-groups-abert-nikolov-cost-multiplicativity/tree/main/timestamps}{timestamp proofs} on GitHub):
+\leftmargini=2\labelsep\begin{itemize}\raggedright
+\item \textbf{2026-12-14, 09:56 UTC} --- v1.06: \href{https://doi.org/10.5281/zenodo.25185507}{doi:10.5281/zenodo.25185507} (latest \href{https://doi.org/10.5281/zenodo.25185506}{25185506}) $\cdot$ \href{https://github.com/david44hello/paper_hyperbolic-groups-abert-nikolov-cost-multiplicativity/tree/v1.06}{GitHub v1.06} $\cdot$ \href{https://hexagonmath.org/2612.02015}{Hexagon 2612.02015}
+\item \textbf{2026-12-17, 21:43 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25349046}{doi:10.5281/zenodo.25349046}
+\item \textbf{2026-12-23, 16:30 UTC} --- v3: \href{https://doi.org/10.5281/zenodo.25572898}{doi:10.5281/zenodo.25572898} $\cdot$ \href{https://github.com/david44hello/paper_hyperbolic-groups-abert-nikolov-cost-multiplicativity/tree/v3}{GitHub v3}
+\end{itemize}}
+\footnotetext[2]{\raggedright Lean~4 source: \url{https://github.com/david44hello/paper_hyperbolic-groups-abert-nikolov-cost-multiplicativity/tree/v2.01/lean} (checked with \texttt{lake comparator} using \texttt{nanoda}~0.4.32). 0 of 1 checked statements are proved unconditionally, and 1 (the unified pure-Mathlib theorem establishing five core engines: the free basis and exact malnormality of the rank-100 subgroup in~Lemma~2.2, the linear quasi-isometric and free embedding criterion for a Schottky rank-two free subgroup in a left-invariant hyperbolic metric group in~Lemma~2.1, the explicit adjacency norm and spectral gap on the four-regular Cayley tree in~Section~4.3, conditional negative definiteness of the CAT(0) wall distance and positive semidefiniteness of the Gaussian covariance kernels in~Section~4.1, and the unique-witness continuous third-level Borel reduction on Cantor space in~Lemma~6.3) is proved from the unformalized Gromov-product separation and generator-length estimates for the Schottky subgroup of~Lemma~2.1 (whose remaining four conjuncts are proved without external hypotheses), passed as theorem inputs (not formalized in Lean, and not custom Lean axioms). Theorems~A--D, verification of the Schottky separation and length estimates for the paper's group, the Rips, Wise, and Agol virtual specialness and hyperbolicity constructions, vanishing of L2-Betti numbers, Gaboriau cost identities, Bernoulli lower bounds, and Polish weak and mixing action spaces are not formalized as stated.}
+}
+\setcounter{footnote}{2}
 
 \section{Introduction and Main Results}\label{sec:intro}
 
@@ -1110,7 +1122,7 @@ Theorem~\ref{thm:D} establishes exact $\Sigma^0_3$-completeness of the finite-co
 \end{openquestion}
 
 \section*{Acknowledgments}
-This work was done overwhelmingly by AI models, steered by the author, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result and claim in this paper and assumes full responsibility for its correctness.
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
 
 \begin{thebibliography}{26}
 \raggedright
